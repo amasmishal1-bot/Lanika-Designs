@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanika Designs — Sultan Bathery</title>
+<title>Lanika Designs — Sultan Bathery | Simply Elegant for Every Woman</title>
+<meta name="description" content="Lanika Designs by Rinu — simply elegant ethnic, modest and western wear for every woman. Handpicked salwars, abayas, co-ords, linen and accessories. Sultan Bathery, Wayanad, Kerala. Shipping across Kerala, India & UAE.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/jpeg" href="https://i.postimg.cc/B61q3ws1/logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lanika Designs">
+<meta property="og:title" content="Lanika Designs — Simply Elegant for Every Woman | Sultan Bathery">
+<meta property="og:description" content="Handpicked ethnic, modest & western wear. Custom stitching & bridal slots. Shipping across Kerala, India & UAE.">
+<meta property="og:image" content="https://i.postimg.cc/MHrQvFN6/images.jpg">
+<meta property="og:image:alt" content="Lanika Designs — curated fashion by Rinu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lanika Designs — Sultan Bathery">
+<meta name="twitter:description" content="Simply elegant ethnic, modest & western wear. Shipping across Kerala, India & UAE.">
+<meta name="twitter:image" content="https://i.postimg.cc/MHrQvFN6/images.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -24,6 +37,7 @@ img{display:block;max-width:100%}
    ============================================================ */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 40px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;border:1px solid var(--gold);background:var(--black);color:var(--white);transition:all .3s ease;position:relative;line-height:1.2;text-align:center;border-radius:0!important}
 .btn:hover{background:var(--maroon);border-color:var(--maroon);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(139,38,53,.28)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .btn-white{background:#fff;color:#111;border-color:var(--gold)}
 .btn-white:hover{background:var(--maroon);color:#fff;border-color:var(--maroon);transform:translateY(-2px);box-shadow:0 12px 26px rgba(139,38,53,.32)}
 .btn-outline{background:transparent;color:#111;border:1px solid var(--gold)}
@@ -47,8 +61,9 @@ img{display:block;max-width:100%}
 .icon-btn{background:none;border:none;cursor:pointer;padding:4px;position:relative;display:inline-flex;align-items:center;justify-content:center;color:var(--black)}
 .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
 .bag-count{position:absolute;top:-6px;right:-8px;background:var(--black);color:var(--white);font-size:9px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:600}
+#menuToggle{display:none}
 .header-nav{border-top:1px solid var(--line);padding:12px 24px;text-align:center}
-.header-nav a{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;margin:0 14px;font-weight:400;transition:opacity .2s}
+.header-nav a{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;margin:0 14px;font-weight:400;transition:opacity .2s;display:inline-block}
 .header-nav a:hover{opacity:.5}
 /* Search overlay */
 #searchOverlay{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:200;display:none;flex-direction:column;align-items:center;padding:120px 24px 24px}
@@ -92,6 +107,10 @@ img{display:block;max-width:100%}
 .product-price{margin-top:6px;font-size:12px;letter-spacing:0.04em}
 .product-price .sale{font-weight:600}
 .product-price .old{text-decoration:line-through;color:var(--muted);margin-left:6px;font-weight:400;font-size:11px}
+/* Empty filter state */
+.empty-state{grid-column:1/-1;text-align:center;padding:64px 20px;border:1px dashed var(--line);background:#fafafa}
+.empty-state h3{font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:8px}
+.empty-state p{font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-bottom:22px}
 /* Category tiles */
 .tile-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .tile{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer}
@@ -108,7 +127,7 @@ img{display:block;max-width:100%}
 .banner-content p{font-size:12px;letter-spacing:0.08em;font-weight:300;margin-bottom:32px;line-height:1.8}
 /* Fabric */
 .fabric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.fabric-tile{position:relative;aspect-ratio:3/4;overflow:hidden}
+.fabric-tile{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
 .fabric-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .fabric-tile:hover img{transform:scale(1.04)}
 .fabric-tile span{position:absolute;bottom:14px;left:14px;color:var(--white);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.6);font-weight:500}
@@ -147,6 +166,9 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 .footer-bottom span{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .footer-bottom button{background:transparent;border:1px solid var(--gold);color:#aaa;cursor:pointer;font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;padding:7px 14px;margin-right:0;transition:all .3s ease;border-radius:0!important}
 .footer-bottom button:hover{background:var(--maroon);border-color:var(--maroon);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,38,53,.28)}
+/* Bag backdrop */
+#bagBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:250;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#bagBackdrop.open{opacity:1;pointer-events:auto}
 /* Bag drawer */
 #bagDrawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:var(--white);z-index:300;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.1)}
 #bagDrawer.open{transform:translateX(0)}
@@ -155,9 +177,14 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 .bag-items{flex:1;overflow-y:auto;padding:16px 24px}
 .bag-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .bag-item img{width:60px;height:76px;object-fit:cover;object-position:top}
-.bag-item-info{flex:1}
-.bag-item-info h4{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-weight:500}
+.bag-item-info{flex:1;min-width:0}
+.bag-item-info h4{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;line-height:1.4}
 .bag-item-info p{font-size:11px;color:var(--muted);margin-top:2px}
+.bag-qty{display:inline-flex;align-items:center;margin-top:8px;border:1px solid var(--line)}
+.bag-qty button{width:26px;height:26px;background:none;border:none;cursor:pointer;font-size:14px;line-height:1;color:var(--black);display:flex;align-items:center;justify-content:center}
+.bag-qty button:hover{background:var(--black);color:#fff}
+.bag-qty span{min-width:28px;text-align:center;font-size:11px;font-weight:500}
+.bag-line-price{font-size:11px;margin-top:6px;font-weight:600;color:var(--black)}
 .bag-item-remove{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;align-self:flex-start}
 .bag-footer{padding:20px 24px;border-top:1px solid var(--line)}
 .bag-total{display:flex;justify-content:space-between;font-size:12px;letter-spacing:0.08em;margin-bottom:14px;font-weight:500}
@@ -171,6 +198,25 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 .modal h3{font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:18px}
 .modal p{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:14px}
 .modal-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:24px;cursor:pointer}
+/* Quick view modal */
+.qv-modal{max-width:900px;padding:0;overflow-y:auto;max-height:90vh}
+.qv-modal .modal-close{top:12px;right:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);z-index:3;font-size:22px;line-height:1}
+.qv-grid{display:grid;grid-template-columns:1.1fr 1fr}
+.qv-media{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.qv-media.single{grid-template-columns:1fr}
+.qv-media img{width:100%;height:100%;min-height:340px;max-height:560px;object-fit:cover;object-position:top;background:#f5f5f5}
+.qv-info{padding:36px 32px;display:flex;flex-direction:column}
+.qv-info .code{font-size:10px;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase}
+.qv-info h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:8px 0 12px;line-height:1.2}
+.qv-price{font-size:16px;letter-spacing:0.04em;margin-bottom:6px}
+.qv-price .old{text-decoration:line-through;color:var(--muted);margin-left:8px;font-size:13px}
+.qv-meta{font-size:11px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:22px}
+.qv-sizes-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
+.qv-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.qv-size-btn{padding:9px 16px;border:1px solid var(--line);background:#fff;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;color:var(--black)}
+.qv-size-btn:hover{border-color:var(--black)}
+.qv-size-btn.selected{background:var(--black);color:#fff;border-color:var(--black)}
+.qv-info .btn{margin-top:auto;width:100%}
 /* Admin dashboard */
 #adminOverlay{position:fixed;inset:0;background:var(--charcoal);z-index:500;display:none;flex-direction:column}
 #adminOverlay.open{display:flex}
@@ -227,7 +273,10 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
   .header-top{flex-wrap:wrap;gap:10px}
   .header-left,.header-right{flex:0 0 auto}
   .header-center{order:-1;flex:0 0 100%;padding-bottom:6px}
-  .header-nav a{margin:0 7px;font-size:10px}
+  #menuToggle{display:inline-flex}
+  .header-nav{display:none;flex-direction:column;text-align:left;padding:0}
+  .header-nav.mobile-open{display:flex}
+  .header-nav a{margin:0;padding:12px 24px;font-size:11px;border-bottom:1px solid var(--line);width:100%}
   .product-grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
   .tile-grid{grid-template-columns:repeat(2,1fr)}
   .trust-strip{grid-template-columns:1fr;gap:32px}
@@ -243,6 +292,9 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
   .section{padding:56px 0}
   .modal{padding:24px}
   .btn{padding:13px 28px;font-size:11px}
+  .qv-grid{grid-template-columns:1fr}
+  .qv-media img{min-height:220px;max-height:320px}
+  .qv-info{padding:24px}
 }
 </style>
 </head>
@@ -255,6 +307,9 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 <header class="site-header">
   <div class="header-top">
     <div class="header-left">
+      <button class="icon-btn" id="menuToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <button class="icon-btn" id="searchToggle" aria-label="Search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       </button>
@@ -273,7 +328,7 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
       </button>
     </div>
   </div>
-  <nav class="header-nav">
+  <nav class="header-nav" id="headerNav">
     <a href="#home">HOME</a>
     <a href="#new-arrivals">NEW ARRIVALS</a>
     <a href="#" data-filter="Ethnic & Festive">ETHNIC & FESTIVE</a>
@@ -287,7 +342,7 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 
 <!-- SEARCH OVERLAY -->
 <div id="searchOverlay">
-  <button class="search-close" id="searchClose">&times;</button>
+  <button class="search-close" id="searchClose" aria-label="Close search">&times;</button>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="Search by code, fabric or style..." autocomplete="off">
   </div>
@@ -333,7 +388,7 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
   <div class="banner-content">
     <h2>Bespoke Designing & Custom Stitching</h2>
     <p>Made-to-order dress designing, custom tailoring & bridal/Eid slot booking</p>
-    <a href="https://wa.me/919567725500?text=Hi%20Lanika%20Designs%2C%20I%20would%20like%20to%20book%20a%20custom%20stitching%20slot." target="_blank" class="btn btn-white">Book Custom Slot on WhatsApp</a>
+    <a href="https://wa.me/919567725500?text=Hi%20Lanika%20Designs%2C%20I%20would%20like%20to%20book%20a%20custom%20stitching%20slot." target="_blank" rel="noopener noreferrer" class="btn btn-white">Book Custom Slot on WhatsApp</a>
   </div>
 </section>
 
@@ -356,8 +411,8 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
     <h2>LANIKA DESIGNS<br>BY RINU</h2>
     <p>Every piece at Lanika Designs is handpicked with intention — a balance of timeless Indian craft and modern wearability. From Sultan Bathery to women across Kerala, India and the UAE, Rinu curates silhouettes that celebrate quiet confidence and effortless elegance.</p>
     <div class="split-buttons">
-      <a href="https://instagram.com/rinu_nasee" target="_blank" class="btn btn-outline">Follow Rinu (@rinu_nasee)</a>
-      <a href="https://instagram.com/lanika_designs" target="_blank" class="btn btn-outline">Shop Instagram (@lanika_designs)</a>
+      <a href="https://instagram.com/rinu_nasee" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Follow Rinu (@rinu_nasee)</a>
+      <a href="https://instagram.com/lanika_designs" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Shop Instagram (@lanika_designs)</a>
     </div>
   </div>
 </section>
@@ -394,8 +449,8 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
       <p style="margin-bottom:4px"><strong>Shop Phone & WhatsApp:</strong> <a href="tel:+919567725500">+91 95677 25500</a></p>
       <p><strong>Alternate Contact:</strong> +91 62350 35718 | +91 95449 14250</p>
       <div class="split-buttons" style="margin-top:20px">
-        <a href="https://maps.google.com/?q=Lanika+Designs+Sultan+Bathery+Wayanad" target="_blank" class="btn btn-outline">Get Directions</a>
-        <a href="https://wa.me/919567725500" target="_blank" class="btn btn-outline">WhatsApp Us</a>
+        <a href="https://maps.google.com/?q=Lanika+Designs+Sultan+Bathery+Wayanad" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Directions</a>
+        <a href="https://wa.me/919567725500" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
       </div>
     </div>
     <div class="split-img">
@@ -450,14 +505,14 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
     </div>
     <div>
       <h5>Connect</h5>
-      <a href="https://instagram.com/lanika_designs" target="_blank">Instagram</a>
-      <a href="https://wa.me/919567725500" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/lanika_designs" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://wa.me/919567725500" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="tel:+919567725500">+91 95677 25500</a>
       <button class="footer-link" id="footerAdminBtn">Store Owner / Staff Login</button>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2025 Lanika Designs by Rinu. All rights reserved.</span>
+    <span>© 2026 Lanika Designs by Rinu. All rights reserved.</span>
     <span>
       <button data-modal="shipping">Shipping</button>
       <button data-modal="privacy">Privacy</button>
@@ -466,11 +521,14 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
   </div>
 </footer>
 
+<!-- BAG BACKDROP -->
+<div id="bagBackdrop"></div>
+
 <!-- BAG DRAWER -->
 <div id="bagDrawer">
   <div class="bag-header">
     <h3>Shopping Bag</h3>
-    <button class="icon-btn" id="bagClose"><svg viewBox="0 0 24 24" width="20" height="20"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
+    <button class="icon-btn" id="bagClose" aria-label="Close bag"><svg viewBox="0 0 24 24" width="20" height="20"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
   </div>
   <div class="bag-items" id="bagItems"></div>
   <div class="bag-footer">
@@ -482,10 +540,32 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
   </div>
 </div>
 
-<!-- MODALS -->
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="quickViewModal">
+  <div class="modal qv-modal">
+    <button class="modal-close" id="qvClose" aria-label="Close quick view">&times;</button>
+    <div class="qv-grid">
+      <div class="qv-media" id="qvMedia">
+        <img id="qvImg1" src="" alt="">
+        <img id="qvImg2" src="" alt="">
+      </div>
+      <div class="qv-info">
+        <div class="code" id="qvCode"></div>
+        <h3 id="qvName"></h3>
+        <div class="qv-price" id="qvPrice"></div>
+        <p class="qv-meta" id="qvMeta"></p>
+        <div class="qv-sizes-label">Select Size</div>
+        <div class="qv-sizes" id="qvSizes"></div>
+        <button class="btn" id="qvAddBtn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POLICY MODAL -->
 <div class="modal-overlay" id="policyModal">
   <div class="modal">
-    <button class="modal-close" id="policyClose">&times;</button>
+    <button class="modal-close" id="policyClose" aria-label="Close">&times;</button>
     <h3 id="policyTitle"></h3>
     <div id="policyBody"></div>
   </div>
@@ -499,7 +579,6 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
       <p>Control Center</p>
       <input type="password" id="adminPasswordInput" placeholder="Master Password or Staff PIN">
       <button class="btn" id="adminLoginBtn" style="width:100%">Enter</button>
-      <p style="margin-top:14px;font-size:10px;color:#999">Default Master: 2550 · Staff: 1111</p>
     </div>
   </div>
   <div class="admin-shell" id="adminShell" style="display:none">
@@ -525,8 +604,6 @@ footer{background:var(--black);color:var(--white);padding:64px 24px 32px}
 const DB_URL = 'https://lanika-designs-default-rtdb.firebasedatabase.app';
 
 /* ---------- DEFAULT DATA (ALL 11 PHOTOS + LOGO) ---------- */
-const SEED_VERSION = 'lanika-v4-buttons-storefront';
-
 const IMG = {
   logo:      'https://i.postimg.cc/B61q3ws1/logo.jpg',
   hero:      'https://i.postimg.cc/MHrQvFN6/images.jpg',
@@ -557,18 +634,18 @@ const DEFAULT_PRODUCTS = [
 ];
 
 const DEFAULT_CATEGORY_TILES = [
-  { label:'SALWARS & PAKISTANI SUITS', img:IMG.p103 },
-  { label:'PARTY & VELVET WEAR', img:IMG.p101 },
-  { label:'ABAYAS & HIJABS (50+ COLORS)', img:IMG.p105 },
-  { label:'WESTERN & CO-ORDS', img:IMG.p106 },
-  { label:'HANDBAGS & CLUTCHES', img:IMG.p108 }
+  { label:'SALWARS & PAKISTANI SUITS', img:IMG.p103, category:'Ethnic & Festive' },
+  { label:'PARTY & VELVET WEAR', img:IMG.p101, category:'Ethnic & Festive' },
+  { label:'ABAYAS & HIJABS (50+ COLORS)', img:IMG.p105, category:'Modest Wear' },
+  { label:'WESTERN & CO-ORDS', img:IMG.p106, category:'Western & Casuals' },
+  { label:'HANDBAGS & CLUTCHES', img:IMG.p108, category:'Accessories' }
 ];
 
 const DEFAULT_FABRIC_TILES = [
-  { label:'VELVET & ZARI', img:IMG.p101 },
-  { label:'WINTER PASHMINA', img:IMG.p102 },
-  { label:'MUL CHANDERI', img:IMG.p103 },
-  { label:'PURE LINEN', img:IMG.p107 }
+  { label:'VELVET & ZARI', img:IMG.p101, fabric:'Velvet & Zari' },
+  { label:'WINTER PASHMINA', img:IMG.p102, fabric:'Winter Pashmina' },
+  { label:'MUL CHANDERI', img:IMG.p103, fabric:'Mul Chanderi & Threadwork' },
+  { label:'PURE LINEN', img:IMG.p107, fabric:'Pure Linen' }
 ];
 
 const DEFAULT_SETTINGS = {
@@ -594,6 +671,10 @@ let activeCategory = 'All';
 let activeFabric = 'All';
 let activeSize = 'All';
 let isAdmin = false;
+let qvProduct = null;
+let qvSize = null;
+
+const CART_KEY = 'lanika_cart_v1';
 
 /* ---------- HELPERS ---------- */
 const $ = s => document.querySelector(s);
@@ -602,8 +683,23 @@ const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('
 const fmt = n => 'Rs. ' + Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid = () => 'LNK-' + Math.floor(100 + Math.random()*900);
 
+/* Escape dynamic text before injecting into innerHTML */
+const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => (
+  { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]
+));
+
+/* Validate image URLs (http/https, or inline data:image) */
+function isValidImageUrl(u, allowData){
+  if(!u) return false;
+  if(allowData && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(u)) return true;
+  try{
+    const url = new URL(u);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  }catch(e){ return false; }
+}
+
 async function fbGet(path){ try{ const r=await fetch(`${DB_URL}/${path}.json`); if(!r.ok) throw 0; return await r.json(); }catch(e){ return null; } }
-async function fbPut(path,data){ await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }
+async function fbPut(path,data){ try{ await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }catch(e){} }
 
 async function compressImage(file,maxW=800,quality=0.82){
   return new Promise((resolve,reject)=>{
@@ -623,32 +719,66 @@ async function compressImage(file,maxW=800,quality=0.82){
   });
 }
 
-/* ---------- BOOT + FORCED SEED/OVERWRITE ---------- */
+/* ---------- LOCALSTORAGE CART ---------- */
+function normalizeCart(){
+  cart = (cart||[]).filter(Boolean).map(c=>({
+    key: c.key || `${c.id}||${c.size||''}`,
+    id: c.id,
+    name: c.name,
+    price: Number(c.price) || 0,
+    image: c.image || '',
+    size: c.size || '',
+    qty: Math.max(1, Number(c.qty) || 1)
+  }));
+}
+function loadCart(){
+  try{ const raw = localStorage.getItem(CART_KEY); cart = raw ? JSON.parse(raw) : []; }
+  catch(e){ cart = []; }
+  normalizeCart();
+}
+function saveCart(){
+  try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){ /* quota exceeded — ignore */ }
+}
+
+/* ---------- BOOT — SEED ONLY WHEN DATABASE IS EMPTY ---------- */
 async function boot(){
-  const [p,s,a,sv] = await Promise.all([
+  loadCart();
+
+  const [p,s,a] = await Promise.all([
     fbGet('products'),
     fbGet('site_settings'),
-    fbGet('auth_settings'),
-    fbGet('seed_version')
+    fbGet('auth_settings')
   ]);
 
-  const needsSeed = sv !== SEED_VERSION;
-
-  if(needsSeed){
+  // Products: only seed when the database has none
+  if(!p || Object.keys(p).length === 0){
     products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-    await Promise.all([
-      fbPut('products', Object.fromEntries(products.map(x=>[x.id,x]))),
-      fbPut('site_settings', settings),
-      fbPut('seed_version', SEED_VERSION)
-    ]);
+    await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
   } else {
-    products = (p && Object.keys(p).length) ? Object.values(p) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    settings = (s && s.heroImage) ? {...DEFAULT_SETTINGS,...s} : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    products = Object.values(p);
   }
 
-  if(a && a.masterPassword){ auth = a; }
-  else { auth = JSON.parse(JSON.stringify(DEFAULT_AUTH)); await fbPut('auth_settings', auth); }
+  // Settings: only seed when the database has none
+  if(!s || Object.keys(s).length === 0){
+    settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    await fbPut('site_settings', settings);
+  } else {
+    settings = {...DEFAULT_SETTINGS, ...s};
+    if(!Array.isArray(settings.categoryTiles) || !settings.categoryTiles.length){
+      settings.categoryTiles = JSON.parse(JSON.stringify(DEFAULT_CATEGORY_TILES));
+    }
+    if(!Array.isArray(settings.fabricTiles) || !settings.fabricTiles.length){
+      settings.fabricTiles = JSON.parse(JSON.stringify(DEFAULT_FABRIC_TILES));
+    }
+  }
+
+  // Auth: only seed when the database has none
+  if(a && a.masterPassword){
+    auth = a;
+  } else {
+    auth = JSON.parse(JSON.stringify(DEFAULT_AUTH));
+    await fbPut('auth_settings', auth);
+  }
 
   renderAll();
 }
@@ -658,11 +788,11 @@ function renderAll(){
   $('#announcement').textContent = settings.announcement || DEFAULT_ANNOUNCEMENT;
   $('#headerLogo').src = settings.logoImage || IMG.logo;
   $('#footerLogo').src = settings.logoImage || IMG.logo;
-  $('#heroImage').src = settings.heroImage;
+  $('#heroImage').src = settings.heroImage || IMG.hero;
   $('#heroHeadline').textContent = settings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
-  $('#customBannerImage').src = settings.customBanner;
-  $('#rinuPortrait').src = settings.rinuPortrait;
-  $('#storeImage').src = settings.storeImage;
+  $('#customBannerImage').src = settings.customBanner || IMG.stitching;
+  $('#rinuPortrait').src = settings.rinuPortrait || IMG.rinu;
+  $('#storeImage').src = settings.storeImage || IMG.store;
 
   renderCategoryTiles();
   renderFabricTiles();
@@ -671,24 +801,76 @@ function renderAll(){
   renderBag();
 }
 
-function renderCategoryTiles(){
-  $('#categoryTiles').innerHTML = (settings.categoryTiles||DEFAULT_CATEGORY_TILES).map(t=>
-    `<div class="tile"><img src="${t.img}" alt="${t.label}" referrerpolicy="no-referrer"><div class="tile-label"><span>${t.label}</span></div></div>`
-  ).join('');
+/* Map tile → category / fabric filter value (with label fallback) */
+function tileCategory(t){
+  if(t.category) return t.category;
+  const l = String(t.label||'').toUpperCase();
+  if(l.includes('ABAYA') || l.includes('HIJAB')) return 'Modest Wear';
+  if(l.includes('WESTERN') || l.includes('CO-ORD')) return 'Western & Casuals';
+  if(l.includes('BAG') || l.includes('CLUTCH')) return 'Accessories';
+  return 'Ethnic & Festive';
 }
+function tileFabric(t){
+  if(t.fabric) return t.fabric;
+  const l = String(t.label||'').toUpperCase();
+  if(l.includes('VELVET')) return 'Velvet & Zari';
+  if(l.includes('PASHMINA')) return 'Winter Pashmina';
+  if(l.includes('CHANDERI')) return 'Mul Chanderi & Threadwork';
+  if(l.includes('LINEN')) return 'Pure Linen';
+  return t.label;
+}
+
+function renderCategoryTiles(){
+  const tiles = settings.categoryTiles || DEFAULT_CATEGORY_TILES;
+  $('#categoryTiles').innerHTML = tiles.map(t=>`
+    <div class="tile" role="button" tabindex="0" data-tile-cat="${escapeHtml(tileCategory(t))}">
+      <img src="${escapeHtml(t.img)}" alt="${escapeHtml(t.label)}" referrerpolicy="no-referrer">
+      <div class="tile-label"><span>${escapeHtml(t.label)}</span></div>
+    </div>`).join('');
+  $$('#categoryTiles .tile').forEach(el=>{
+    el.onclick = () => applyCategoryFilter(el.dataset.tileCat);
+    el.onkeydown = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); applyCategoryFilter(el.dataset.tileCat); } };
+  });
+}
+
 function renderFabricTiles(){
-  $('#fabricTiles').innerHTML = (settings.fabricTiles||DEFAULT_FABRIC_TILES).map(t=>
-    `<div class="fabric-tile"><img src="${t.img}" alt="${t.label}" referrerpolicy="no-referrer"><span>${t.label}</span></div>`
-  ).join('');
+  const tiles = settings.fabricTiles || DEFAULT_FABRIC_TILES;
+  $('#fabricTiles').innerHTML = tiles.map(t=>`
+    <div class="fabric-tile" role="button" tabindex="0" data-tile-fab="${escapeHtml(tileFabric(t))}">
+      <img src="${escapeHtml(t.img)}" alt="${escapeHtml(t.label)}" referrerpolicy="no-referrer">
+      <span>${escapeHtml(t.label)}</span>
+    </div>`).join('');
+  $$('#fabricTiles .fabric-tile').forEach(el=>{
+    el.onclick = () => applyFabricFilter(el.dataset.tileFab);
+    el.onkeydown = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); applyFabricFilter(el.dataset.tileFab); } };
+  });
+}
+
+function applyCategoryFilter(cat){
+  activeCategory = cat; activeFabric = 'All'; activeSize = 'All';
+  renderFilters(); renderProducts();
+  closeMobileNav();
+  document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'});
+}
+function applyFabricFilter(fab){
+  activeCategory = 'All'; activeFabric = fab; activeSize = 'All';
+  renderFilters(); renderProducts();
+  closeMobileNav();
+  document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'});
+}
+function resetFilters(){
+  activeCategory = 'All'; activeFabric = 'All'; activeSize = 'All';
+  renderFilters(); renderProducts();
 }
 
 function renderFilters(){
-  const cats=['All',...new Set(products.map(p=>p.category))];
-  const fabs=['All',...new Set(products.map(p=>p.fabric))];
-  const sizes=['All',...new Set(products.flatMap(p=>p.sizes||[]))];
-  $('#categoryFilters').innerHTML = cats.map(c=>`<button class="filter-btn ${activeCategory===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
-  $('#fabricFilters').innerHTML = fabs.map(f=>`<button class="filter-btn ${activeFabric===f?'active':''}" data-fab="${f}">${f}</button>`).join('');
-  $('#sizeFilters').innerHTML = sizes.map(s=>`<button class="filter-btn ${activeSize===s?'active':''}" data-size="${s}">${s}</button>`).join('');
+  const cats = ['All', ...new Set(products.map(p=>p.category).filter(Boolean))];
+  const fabs = ['All', ...new Set(products.map(p=>p.fabric).filter(Boolean))];
+  const sizes = ['All', ...new Set(products.flatMap(p=>p.sizes||[]))];
+
+  $('#categoryFilters').innerHTML = cats.map(c=>`<button type="button" class="filter-btn ${activeCategory===c?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+  $('#fabricFilters').innerHTML = fabs.map(f=>`<button type="button" class="filter-btn ${activeFabric===f?'active':''}" data-fab="${escapeHtml(f)}">${escapeHtml(f)}</button>`).join('');
+  $('#sizeFilters').innerHTML = sizes.map(s=>`<button type="button" class="filter-btn ${activeSize===s?'active':''}" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
 
   $$('#categoryFilters .filter-btn').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderFilters();renderProducts();});
   $$('#fabricFilters .filter-btn').forEach(b=>b.onclick=()=>{activeFabric=b.dataset.fab;renderFilters();renderProducts();});
@@ -696,85 +878,221 @@ function renderFilters(){
 }
 
 function renderProducts(){
-  let list = products.filter(p=>{
+  const list = products.filter(p=>{
     const okC = activeCategory==='All' || p.category===activeCategory;
     const okF = activeFabric==='All' || p.fabric===activeFabric;
     const okS = activeSize==='All' || (p.sizes||[]).includes(activeSize);
     return okC && okF && okS;
   });
+
+  if(list.length === 0){
+    $('#productGrid').innerHTML = `
+      <div class="empty-state">
+        <h3>No pieces match this selection</h3>
+        <p>Try a different category, fabric or size — or reset to see the full collection.</p>
+        <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset Filters</button>
+      </div>`;
+    const rb = $('#resetFiltersBtn');
+    if(rb) rb.onclick = resetFilters;
+    return;
+  }
+
   $('#productGrid').innerHTML = list.map(p=>`
-    <div class="product-card" data-id="${p.id}">
+    <div class="product-card" data-id="${escapeHtml(p.id)}" role="button" tabindex="0">
       <div class="product-media">
         ${p.soldOut?'<span class="product-tag sold-out">Sold Out</span>':'<span class="product-tag">Ready to Dispatch</span>'}
-        <img class="primary" src="${p.image}" alt="${p.name}" referrerpolicy="no-referrer">
-        ${p.image2?`<img class="secondary" src="${p.image2}" alt="${p.name}" referrerpolicy="no-referrer">`:''}
+        <img class="primary" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer">
+        ${p.image2?`<img class="secondary" src="${escapeHtml(p.image2)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer">`:''}
         <div class="quick-view">Quick view</div>
       </div>
       <div class="product-info">
-        <h3>${p.name}</h3>
-        <div class="code">${p.id}</div>
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="code">${escapeHtml(p.id)}</div>
         <div class="product-price"><span class="sale">${fmt(p.price)}</span>${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span>`:''}</div>
       </div>
     </div>
   `).join('');
 
   $$('.product-card').forEach(card=>{
-    card.onclick = () => { const p=products.find(x=>x.id===card.dataset.id); if(p) addToCart(p); };
+    card.onclick = () => { const p=products.find(x=>x.id===card.dataset.id); if(p) openQuickView(p); };
+    card.onkeydown = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); const p=products.find(x=>x.id===card.dataset.id); if(p) openQuickView(p); } };
   });
 }
 
-/* ---------- CART ---------- */
-function addToCart(p){
-  if(p.soldOut){ toast('This piece is sold out'); return; }
-  const existing=cart.find(c=>c.id===p.id);
-  if(existing) existing.qty++;
-  else cart.push({...p,qty:1});
-  renderBag(); openBag();
-  toast('Added to bag');
-}
-function renderBag(){
-  const count=cart.reduce((s,c)=>s+c.qty,0);
-  $('#bagCount').textContent=count;
-  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
-  $('#bagTotal').textContent=fmt(total);
-  $('#bagItems').innerHTML = cart.length?cart.map(c=>`
-    <div class="bag-item">
-      <img src="${c.image}" alt="${c.name}" referrerpolicy="no-referrer">
-      <div class="bag-item-info"><h4>${c.name}</h4><p>${c.id} · Qty ${c.qty}</p><p>${fmt(c.price*c.qty)}</p></div>
-      <button class="bag-item-remove" data-id="${c.id}">&times;</button>
-    </div>
-  `).join(''):'<p style="text-align:center;color:#999;padding:40px 0;font-size:12px">Your bag is empty.</p>';
-  $$('.bag-item-remove').forEach(b=>b.onclick=()=>{cart=cart.filter(c=>c.id!==b.dataset.id);renderBag();});
-}
-function openBag(){ $('#bagDrawer').classList.add('open'); }
-function closeBag(){ $('#bagDrawer').classList.remove('open'); }
+/* ---------- QUICK VIEW MODAL ---------- */
+function openQuickView(p){
+  qvProduct = p;
+  qvSize = null;
 
-/* ---------- WHATSAPP ORDER (no promo codes) ---------- */
+  $('#qvCode').textContent = p.id || '';
+  $('#qvName').textContent = p.name || '';
+  $('#qvPrice').innerHTML = `<span class="sale">${fmt(p.price)}</span>${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span>`:''}`;
+  $('#qvMeta').textContent = [p.category, p.fabric].filter(Boolean).join(' · ');
+
+  $('#qvImg1').src = p.image || '';
+  $('#qvImg1').alt = p.name || '';
+  if(p.image2){
+    $('#qvImg2').src = p.image2;
+    $('#qvImg2').alt = p.name || '';
+    $('#qvImg2').style.display = '';
+    $('#qvMedia').classList.remove('single');
+  } else {
+    $('#qvImg2').style.display = 'none';
+    $('#qvMedia').classList.add('single');
+  }
+
+  const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Free Size'];
+  $('#qvSizes').innerHTML = sizes.map(s=>`<button type="button" class="qv-size-btn" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
+  $$('#qvSizes .qv-size-btn').forEach(b=>{
+    b.onclick = () => {
+      qvSize = b.dataset.size;
+      $$('#qvSizes .qv-size-btn').forEach(x=>x.classList.toggle('selected', x===b));
+    };
+  });
+
+  if(sizes.length === 1){
+    qvSize = sizes[0];
+    const only = $('#qvSizes .qv-size-btn');
+    if(only) only.classList.add('selected');
+  }
+
+  const addBtn = $('#qvAddBtn');
+  if(p.soldOut){
+    addBtn.textContent = 'Sold Out';
+    addBtn.disabled = true;
+  } else {
+    addBtn.textContent = 'Add to Bag';
+    addBtn.disabled = false;
+  }
+
+  $('#quickViewModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQuickView(){
+  $('#quickViewModal').classList.remove('open');
+  if(!$('#bagDrawer').classList.contains('open') && !$('#policyModal').classList.contains('open')){
+    document.body.style.overflow = '';
+  }
+  qvProduct = null;
+  qvSize = null;
+}
+
+/* ---------- CART ---------- */
+function addToCart(p, size){
+  if(p.soldOut){ toast('This piece is sold out'); return; }
+  const s = size || ((p.sizes && p.sizes.length===1) ? p.sizes[0] : '');
+  const key = `${p.id}||${s}`;
+  const existing = cart.find(c=>c.key===key);
+  if(existing){
+    existing.qty++;
+  } else {
+    cart.push({ key, id:p.id, name:p.name, price:Number(p.price)||0, image:p.image, size:s, qty:1 });
+  }
+  saveCart();
+  renderBag();
+}
+
+function changeQty(key, delta){
+  const item = cart.find(c=>c.key===key);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(c=>c.key!==key);
+  saveCart();
+  renderBag();
+}
+
+function removeCartItem(key){
+  cart = cart.filter(c=>c.key!==key);
+  saveCart();
+  renderBag();
+}
+
+function renderBag(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  $('#bagCount').textContent = count;
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  $('#bagTotal').textContent = fmt(total);
+
+  if(!cart.length){
+    $('#bagItems').innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;font-size:12px">Your bag is empty.</p>';
+    return;
+  }
+
+  $('#bagItems').innerHTML = cart.map(c=>`
+    <div class="bag-item">
+      <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" referrerpolicy="no-referrer">
+      <div class="bag-item-info">
+        <h4>${escapeHtml(c.name)}</h4>
+        <p>${escapeHtml(c.id)}${c.size ? ` · Size ${escapeHtml(c.size)}` : ''}</p>
+        <div class="bag-qty">
+          <button type="button" data-dec="${escapeHtml(c.key)}" aria-label="Decrease quantity">−</button>
+          <span>${c.qty}</span>
+          <button type="button" data-inc="${escapeHtml(c.key)}" aria-label="Increase quantity">+</button>
+        </div>
+        <p class="bag-line-price">${fmt(c.price*c.qty)}</p>
+      </div>
+      <button type="button" class="bag-item-remove" data-remove="${escapeHtml(c.key)}" aria-label="Remove item">&times;</button>
+    </div>
+  `).join('');
+
+  $$('#bagItems [data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc, 1));
+  $$('#bagItems [data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec, -1));
+  $$('#bagItems [data-remove]').forEach(b=>b.onclick=()=>removeCartItem(b.dataset.remove));
+}
+
+function openBag(){
+  $('#bagDrawer').classList.add('open');
+  $('#bagBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBag(){
+  $('#bagDrawer').classList.remove('open');
+  $('#bagBackdrop').classList.remove('open');
+  if(!$('#quickViewModal').classList.contains('open') && !$('#policyModal').classList.contains('open')){
+    document.body.style.overflow = '';
+  }
+}
+
+/* ---------- WHATSAPP ORDER ---------- */
 function placeOrder(){
   if(!cart.length){ toast('Bag is empty'); return; }
   const name=$('#custName').value.trim(), phone=$('#custPhone').value.trim(), addr=$('#custAddress').value.trim();
   if(!name||!phone||!addr){ toast('Please fill name, phone & address'); return; }
-  const items=cart.map(c=>`• ${c.name} (${c.id}) × ${c.qty} — ${fmt(c.price*c.qty)}`).join('\n');
-  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
-  const msg=`Hello Lanika Designs! I'd like to place an order:\n\n${items}\n\nTotal: ${fmt(total)}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
-  window.open(`https://wa.me/919567725500?text=${encodeURIComponent(msg)}`,'_blank');
+  const items = cart.map(c=>`• ${c.name} (${c.id})${c.size ? ` [${c.size}]` : ''} × ${c.qty} — ${fmt(c.price*c.qty)}`).join('\n');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg = `Hello Lanika Designs! I'd like to place an order:\n\n${items}\n\nTotal: ${fmt(total)}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
+  window.open(`https://wa.me/919567725500?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
 }
 
 /* ---------- SEARCH ---------- */
 function openSearch(){ $('#searchOverlay').classList.add('open'); $('#searchInput').focus(); }
 function closeSearch(){ $('#searchOverlay').classList.remove('open'); }
 function doSearch(q){
-  q=q.toLowerCase().trim();
+  q = q.toLowerCase().trim();
   if(!q){ $('#searchResults').innerHTML=''; return; }
-  const res=products.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)||(p.fabric||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
-  $('#searchResults').innerHTML = res.length?res.map(p=>`
-    <div class="search-result-item" data-id="${p.id}">
-      <img src="${p.image}" alt="${p.name}" referrerpolicy="no-referrer">
-      <div><h4>${p.name}</h4><p>${p.id} · ${fmt(p.price)}</p></div>
+  const res = products.filter(p=>
+    String(p.name||'').toLowerCase().includes(q) ||
+    String(p.id||'').toLowerCase().includes(q) ||
+    String(p.fabric||'').toLowerCase().includes(q) ||
+    String(p.category||'').toLowerCase().includes(q)
+  );
+  $('#searchResults').innerHTML = res.length ? res.map(p=>`
+    <div class="search-result-item" data-id="${escapeHtml(p.id)}">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer">
+      <div><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.id)} · ${fmt(p.price)}</p></div>
     </div>
-  `).join(''):'<p style="color:#999;font-size:12px;text-align:center;padding:30px">No pieces found.</p>';
-  $$('.search-result-item').forEach(el=>el.onclick=()=>{ const p=products.find(x=>x.id===el.dataset.id); if(p){closeSearch();addToCart(p);} });
+  `).join('') : '<p style="color:#999;font-size:12px;text-align:center;padding:30px">No pieces found.</p>';
+
+  $$('.search-result-item').forEach(el=>el.onclick=()=>{
+    const p=products.find(x=>x.id===el.dataset.id);
+    if(p){ closeSearch(); openQuickView(p); }
+  });
 }
+
+/* ---------- MOBILE NAV ---------- */
+function toggleMobileNav(){ $('#headerNav').classList.toggle('mobile-open'); }
+function closeMobileNav(){ $('#headerNav').classList.remove('mobile-open'); }
 
 /* ---------- ADMIN ---------- */
 function openAdmin(){ $('#adminOverlay').classList.add('open'); }
@@ -838,12 +1156,12 @@ function adminInventoryHTML(){
   return `<h2>Inventory</h2><p class="sub">Manage all listed outfits</p>
   <div class="admin-card">${products.map(p=>`
     <div class="admin-inventory-item">
-      <img src="${p.image}" alt="${p.name}" referrerpolicy="no-referrer">
-      <div class="info"><h4>${p.name}</h4><p>${p.id} · ${fmt(p.price)} · ${p.fabric||''}</p></div>
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer">
+      <div class="info"><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.id)} · ${fmt(p.price)} · ${escapeHtml(p.fabric||'')}</p></div>
       <div class="actions">
-        <button data-change-photo="${p.id}">Change Photo</button>
-        <button data-toggle-sold="${p.id}">${p.soldOut?'Mark In Stock':'Mark Sold Out'}</button>
-        <button data-delete="${p.id}">Delete</button>
+        <button data-change-photo="${escapeHtml(p.id)}">Change Photo</button>
+        <button data-toggle-sold="${escapeHtml(p.id)}">${p.soldOut?'Mark In Stock':'Mark Sold Out'}</button>
+        <button data-delete="${escapeHtml(p.id)}">Delete</button>
       </div>
     </div>`).join('')}</div>`;
 }
@@ -851,29 +1169,31 @@ function adminInventoryHTML(){
 function adminAnnouncementHTML(){
   return `<h2>Announcement Banner</h2><p class="sub">Live message at the top of the store</p>
   <div class="admin-card">
-    <div class="admin-field"><label>Announcement Text</label><textarea id="annText">${settings.announcement||DEFAULT_ANNOUNCEMENT}</textarea></div>
+    <div class="admin-field"><label>Announcement Text</label><textarea id="annText">${escapeHtml(settings.announcement||DEFAULT_ANNOUNCEMENT)}</textarea></div>
     <button class="btn" id="saveAnnBtn">Save Announcement</button>
   </div>`;
 }
 
 function adminPhotosHTML(){
+  const cats = settings.categoryTiles || DEFAULT_CATEGORY_TILES;
+  const fabs = settings.fabricTiles || DEFAULT_FABRIC_TILES;
   return `<h2>All Website Photos</h2><p class="sub">Master Admin only · 1200px compressed uploads</p>
-  <div class="admin-card"><h3>Official Gold Lotus Logo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="logoInput"><p>Upload Logo Image</p><img class="preview" id="logoPrev" src="${settings.logoImage||IMG.logo}" style="display:block;max-height:90px;border-radius:9999px!important"></div></div>
-  <div class="admin-card"><h3>Hero Banner</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="heroInput"><p>Upload Hero Banner</p><img class="preview" id="heroPrev" src="${settings.heroImage}" style="display:block"></div><div class="admin-field"><label>Hero Headline</label><input id="heroHeadlineInput" value="${settings.heroHeadline||''}"></div><button class="btn btn-outline" id="resetHeroBtn">Reset Hero</button></div>
-  <div class="admin-card"><h3>Category Tile Photos</h3>${(settings.categoryTiles||DEFAULT_CATEGORY_TILES).map((t,i)=>`
-    <div class="admin-upload-box" style="margin-bottom:8px"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" data-cat-upload="${i}"><p>${t.label}</p><img class="preview" src="${t.img}" style="display:block;max-height:70px"></div>`).join('')}</div>
-  <div class="admin-card"><h3>Fabric Edit Photos</h3>${(settings.fabricTiles||DEFAULT_FABRIC_TILES).map((t,i)=>`
-    <div class="admin-upload-box" style="margin-bottom:8px"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" data-fab-upload="${i}"><p>${t.label}</p><img class="preview" src="${t.img}" style="display:block;max-height:70px"></div>`).join('')}</div>
-  <div class="admin-card"><h3>Custom Stitching Banner</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="customBannerInput"><p>Upload Custom Stitching Banner</p><img class="preview" id="customBannerPrev" src="${settings.customBanner}" style="display:block;max-height:70px"></div></div>
-  <div class="admin-card"><h3>Rinu's Portrait (Founder Section)</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="rinuInput"><p>Upload Founder Portrait</p><img class="preview" id="rinuPrev" src="${settings.rinuPortrait}" style="display:block;max-height:70px"></div></div>
-  <div class="admin-card"><h3>Our Retail Store Photo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="storeInput"><p>Upload Storefront Photo</p><img class="preview" id="storePrev" src="${settings.storeImage}" style="display:block;max-height:70px"></div></div>`;
+  <div class="admin-card"><h3>Official Gold Lotus Logo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="logoInput"><p>Upload Logo Image</p><img class="preview" id="logoPrev" src="${escapeHtml(settings.logoImage||IMG.logo)}" style="display:block;max-height:90px;border-radius:9999px!important"></div></div>
+  <div class="admin-card"><h3>Hero Banner</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="heroInput"><p>Upload Hero Banner</p><img class="preview" id="heroPrev" src="${escapeHtml(settings.heroImage||IMG.hero)}" style="display:block"></div><div class="admin-field"><label>Hero Headline</label><input id="heroHeadlineInput" value="${escapeHtml(settings.heroHeadline||'')}"></div><button class="btn btn-outline" id="resetHeroBtn">Reset Hero</button></div>
+  <div class="admin-card"><h3>Category Tile Photos</h3>${cats.map((t,i)=>`
+    <div class="admin-upload-box" style="margin-bottom:8px"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" data-cat-upload="${i}"><p>${escapeHtml(t.label)}</p><img class="preview" src="${escapeHtml(t.img)}" style="display:block;max-height:70px"></div>`).join('')}</div>
+  <div class="admin-card"><h3>Fabric Edit Photos</h3>${fabs.map((t,i)=>`
+    <div class="admin-upload-box" style="margin-bottom:8px"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" data-fab-upload="${i}"><p>${escapeHtml(t.label)}</p><img class="preview" src="${escapeHtml(t.img)}" style="display:block;max-height:70px"></div>`).join('')}</div>
+  <div class="admin-card"><h3>Custom Stitching Banner</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="customBannerInput"><p>Upload Custom Stitching Banner</p><img class="preview" id="customBannerPrev" src="${escapeHtml(settings.customBanner||IMG.stitching)}" style="display:block;max-height:70px"></div></div>
+  <div class="admin-card"><h3>Rinu's Portrait (Founder Section)</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="rinuInput"><p>Upload Founder Portrait</p><img class="preview" id="rinuPrev" src="${escapeHtml(settings.rinuPortrait||IMG.rinu)}" style="display:block;max-height:70px"></div></div>
+  <div class="admin-card"><h3>Our Retail Store Photo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="storeInput"><p>Upload Storefront Photo</p><img class="preview" id="storePrev" src="${escapeHtml(settings.storeImage||IMG.store)}" style="display:block;max-height:70px"></div></div>`;
 }
 
 function adminSecurityHTML(){
   return `<h2>Staff & Security</h2><p class="sub">Master Admin only · Manage passwords & PINs</p>
   <div class="admin-card"><h3>Master Admin Password</h3><div class="admin-field"><label>New Master Password</label><input type="password" id="newMasterPass" placeholder="Enter new password"></div><button class="btn" id="saveMasterBtn">Update Master Password</button></div>
   <div class="admin-card"><h3>Staff PINs</h3><div id="staffList">${(auth.staff||[]).map((s,i)=>`
-    <div class="admin-inventory-item"><div class="info"><h4>${s.name}</h4><p>PIN: ${s.pin}</p></div><div class="actions"><button data-remove-staff="${i}">Remove</button></div></div>`).join('')}</div>
+    <div class="admin-inventory-item"><div class="info"><h4>${escapeHtml(s.name)}</h4><p>PIN: ${escapeHtml(s.pin)}</p></div><div class="actions"><button data-remove-staff="${i}">Remove</button></div></div>`).join('')}</div>
     <div class="admin-row" style="margin-top:16px"><div class="admin-field"><label>Staff Name</label><input id="staffName" placeholder="e.g. Anu"></div><div class="admin-field"><label>4-Digit PIN</label><input id="staffPin" placeholder="e.g. 1234" maxlength="4"></div></div>
     <button class="btn" id="addStaffBtn">Add Staff PIN</button>
   </div>`;
@@ -897,80 +1217,331 @@ function bindAdminEvents(tab){
   }
   if(tab==='inventory'){
     $$('[data-delete]').forEach(b=>b.onclick=async()=>{ products=products.filter(p=>p.id!==b.dataset.delete); await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); toast('Deleted'); renderAll(); renderAdminTab('inventory'); });
-    $$('[data-toggle-sold]').forEach(b=>b.onclick=async()=>{ const p=products.find(x=>x.id===b.dataset.toggleSold); if(p){ p.soldOut=!p.soldOut; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); renderAll(); renderAdminTab('inventory'); } });
+    $$('[data-toggle-sold]').forEach(b=>b.onclick=async()=>{
+      const p = products.find(x=>x.id===b.dataset.toggleSold);
+      if(!p) return;
+      p.soldOut = !p.soldOut;
+      await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
+      renderAll();
+      renderAdminTab('inventory');
+      toast(p.soldOut ? 'Marked as sold out' : 'Marked as in stock');
+    });
     $$('[data-change-photo]').forEach(b=>b.onclick=()=>openPhotoModal(b.dataset.changePhoto));
   }
   if(tab==='announcement'){
-    $('#saveAnnBtn').onclick=async()=>{ settings.announcement=$('#annText').value.trim()||DEFAULT_ANNOUNCEMENT; await fbPut('site_settings',settings); toast('Announcement saved'); renderAll(); };
+    $('#saveAnnBtn').onclick = async ()=>{
+      const v = $('#annText').value.trim();
+      settings.announcement = v || DEFAULT_ANNOUNCEMENT;
+      await fbPut('site_settings', settings);
+      $('#announcement').textContent = settings.announcement;
+      toast('Announcement saved');
+    };
   }
   if(tab==='photos'){
-    $('#logoInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); settings.logoImage=d; await fbPut('site_settings',settings); $('#logoPrev').src=d; renderAll(); toast('Logo updated'); };
-    $('#heroInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); settings.heroImage=d; await fbPut('site_settings',settings); $('#heroPrev').src=d; renderAll(); toast('Hero updated'); };
-    $('#heroHeadlineInput').onchange=async e=>{ settings.heroHeadline=e.target.value.trim(); await fbPut('site_settings',settings); renderAll(); };
-    $('#resetHeroBtn').onclick=async()=>{ settings.heroImage=DEFAULT_SETTINGS.heroImage; settings.heroHeadline=DEFAULT_SETTINGS.heroHeadline; await fbPut('site_settings',settings); $('#heroPrev').src=settings.heroImage; renderAll(); toast('Hero reset'); };
-    $$('[data-cat-upload]').forEach(inp=>inp.onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); const i=Number(inp.dataset.catUpload); if(!settings.categoryTiles) settings.categoryTiles=JSON.parse(JSON.stringify(DEFAULT_CATEGORY_TILES)); settings.categoryTiles[i].img=d; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Category photo updated'); });
-    $$('[data-fab-upload]').forEach(inp=>inp.onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); const i=Number(inp.dataset.fabUpload); if(!settings.fabricTiles) settings.fabricTiles=JSON.parse(JSON.stringify(DEFAULT_FABRIC_TILES)); settings.fabricTiles[i].img=d; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Fabric photo updated'); });
-    $('#customBannerInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); settings.customBanner=d; await fbPut('site_settings',settings); $('#customBannerPrev').src=d; renderAll(); toast('Banner updated'); };
-    $('#rinuInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); settings.rinuPortrait=d; await fbPut('site_settings',settings); $('#rinuPrev').src=d; renderAll(); toast('Portrait updated'); };
-    $('#storeInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,1200); settings.storeImage=d; await fbPut('site_settings',settings); $('#storePrev').src=d; renderAll(); toast('Store photo updated'); };
+    const bindSettingUpload = (inputSel, previewSel, key, maxW)=>{
+      const inp = $(inputSel);
+      if(!inp) return;
+      inp.onchange = async e=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
+        try{
+          const data = await compressImage(f, maxW || 800);
+          settings[key] = data;
+          const prev = $(previewSel);
+          if(prev){ prev.src = data; prev.style.display = 'block'; }
+          await fbPut('site_settings', settings);
+          renderAll();
+          toast('Photo updated');
+        }catch(err){ toast('Upload failed'); }
+      };
+    };
+    bindSettingUpload('#logoInput', '#logoPrev', 'logoImage', 400);
+    bindSettingUpload('#heroInput', '#heroPrev', 'heroImage', 1200);
+    bindSettingUpload('#customBannerInput', '#customBannerPrev', 'customBanner', 1200);
+    bindSettingUpload('#rinuInput', '#rinuPrev', 'rinuPortrait', 900);
+    bindSettingUpload('#storeInput', '#storePrev', 'storeImage', 900);
+
+    const headline = $('#heroHeadlineInput');
+    if(headline){
+      headline.oninput = () => { $('#heroHeadline').textContent = headline.value; };
+      headline.onchange = async () => {
+        settings.heroHeadline = headline.value.trim() || DEFAULT_SETTINGS.heroHeadline;
+        await fbPut('site_settings', settings);
+        renderAll();
+        toast('Headline saved');
+      };
+    }
+
+    const resetHero = $('#resetHeroBtn');
+    if(resetHero){
+      resetHero.onclick = async ()=>{
+        settings.heroImage = IMG.hero;
+        settings.heroHeadline = DEFAULT_SETTINGS.heroHeadline;
+        await fbPut('site_settings', settings);
+        renderAll();
+        renderAdminTab('photos');
+        toast('Hero reset');
+      };
+    }
+
+    $$('[data-cat-upload]').forEach(inp=>{
+      inp.onchange = async e=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
+        try{
+          const i = Number(inp.dataset.catUpload);
+          const data = await compressImage(f, 800);
+          if(!Array.isArray(settings.categoryTiles)) settings.categoryTiles = JSON.parse(JSON.stringify(DEFAULT_CATEGORY_TILES));
+          settings.categoryTiles[i].img = data;
+          await fbPut('site_settings', settings);
+          renderAll();
+          renderAdminTab('photos');
+          toast('Category photo updated');
+        }catch(err){ toast('Upload failed'); }
+      };
+    });
+
+    $$('[data-fab-upload]').forEach(inp=>{
+      inp.onchange = async e=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
+        try{
+          const i = Number(inp.dataset.fabUpload);
+          const data = await compressImage(f, 800);
+          if(!Array.isArray(settings.fabricTiles)) settings.fabricTiles = JSON.parse(JSON.stringify(DEFAULT_FABRIC_TILES));
+          settings.fabricTiles[i].img = data;
+          await fbPut('site_settings', settings);
+          renderAll();
+          renderAdminTab('photos');
+          toast('Fabric photo updated');
+        }catch(err){ toast('Upload failed'); }
+      };
+    });
   }
   if(tab==='security'){
-    $('#saveMasterBtn').onclick=async()=>{ const v=$('#newMasterPass').value.trim(); if(v.length<4){ toast('Min 4 characters'); return; } auth.masterPassword=v; await fbPut('auth_settings',auth); toast('Master password updated'); };
-    $('#addStaffBtn').onclick=async()=>{ const n=$('#staffName').value.trim(), p=$('#staffPin').value.trim(); if(!n||p.length!==4){ toast('Name + 4-digit PIN required'); return; } if(!auth.staff) auth.staff=[]; auth.staff.push({name:n,pin:p}); await fbPut('auth_settings',auth); toast('Staff added'); renderAdminTab('security'); };
-    $$('[data-remove-staff]').forEach(b=>b.onclick=async()=>{ auth.staff.splice(Number(b.dataset.removeStaff),1); await fbPut('auth_settings',auth); toast('Removed'); renderAdminTab('security'); });
+    $('#saveMasterBtn').onclick = async ()=>{
+      const v = $('#newMasterPass').value.trim();
+      if(v.length < 4){ toast('Password must be at least 4 characters'); return; }
+      auth.masterPassword = v;
+      await fbPut('auth_settings', auth);
+      $('#newMasterPass').value = '';
+      toast('Master password updated');
+    };
+
+    $('#addStaffBtn').onclick = async ()=>{
+      const name = $('#staffName').value.trim();
+      const pin  = $('#staffPin').value.trim();
+      if(!name || !/^\d{4}$/.test(pin)){ toast('Enter a name and a 4-digit PIN'); return; }
+      auth.staff = auth.staff || [];
+      if(auth.staff.some(s=>String(s.pin) === pin)){ toast('That PIN is already in use'); return; }
+      auth.staff.push({ name, pin });
+      await fbPut('auth_settings', auth);
+      toast('Staff PIN added');
+      renderAdminTab('security');
+    };
+
+    $$('[data-remove-staff]').forEach(b=>b.onclick=async()=>{
+      const i = Number(b.dataset.removeStaff);
+      if(!auth.staff || !auth.staff[i]) return;
+      auth.staff.splice(i, 1);
+      await fbPut('auth_settings', auth);
+      toast('Staff PIN removed');
+      renderAdminTab('security');
+    });
   }
 }
 
+/* ---------- PHOTO CHANGE MODAL (with URL validation) ---------- */
 function openPhotoModal(id){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  const m=$('#policyModal'); $('#policyTitle').textContent='Change Photo — '+p.name;
-  $('#policyBody').innerHTML=`<div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="quickPhotoInput"><p>Tap to upload new .jpg / .png / .webp photo</p></div><div class="admin-field"><label>Or paste image URL</label><input id="quickPhotoUrl" placeholder="https://..."></div><button class="btn" id="quickPhotoSave">Save Photo</button>`;
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+
+  const m = $('#policyModal');
+  $('#policyTitle').textContent = 'Change Photo — ' + p.name;
+  $('#policyBody').innerHTML = `
+    <div class="admin-upload-box">
+      <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="quickPhotoInput">
+      <p>Tap to upload a new JPG / PNG / WEBP photo</p>
+    </div>
+    <div class="admin-field">
+      <label>Or paste an image URL</label>
+      <input id="quickPhotoUrl" placeholder="https://...">
+    </div>
+    <button class="btn" id="quickPhotoSave">Save Photo</button>`;
   m.classList.add('open');
-  $('#quickPhotoInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const d=await compressImage(f,800); p.image=d; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); renderAll(); renderAdminTab('inventory'); m.classList.remove('open'); toast('Photo updated'); };
-  $('#quickPhotoSave').onclick=async()=>{ const u=$('#quickPhotoUrl').value.trim(); if(!u) return; p.image=u; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); renderAll(); renderAdminTab('inventory'); m.classList.remove('open'); toast('Photo updated'); };
+  document.body.style.overflow = 'hidden';
+
+  $('#quickPhotoInput').onchange = async e=>{
+    const f = e.target.files[0];
+    if(!f) return;
+    if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){
+      toast('Please choose a JPG, PNG or WEBP image');
+      return;
+    }
+    try{
+      const data = await compressImage(f, 800);
+      p.image = data;
+      await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
+      closePolicyModal();
+      renderAll();
+      renderAdminTab('inventory');
+      toast('Photo updated');
+    }catch(err){ toast('Upload failed'); }
+  };
+
+  $('#quickPhotoSave').onclick = async ()=>{
+    const u = $('#quickPhotoUrl').value.trim();
+    if(!isValidImageUrl(u)){
+      toast('Enter a valid http(s) image URL');
+      return;
+    }
+    p.image = u;
+    await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
+    closePolicyModal();
+    renderAll();
+    renderAdminTab('inventory');
+    toast('Photo updated');
+  };
 }
 
 /* ---------- POLICY MODALS ---------- */
-const POLICIES={
-  shipping:{title:'Shipping & Returns',body:'<p>Ready-to-dispatch pieces are shipped within 24–48 hours. Custom-stitched and made-to-order pieces require 7–10 working days. We ship across Kerala, all-India and UAE. Returns are accepted for damaged or incorrect items within 48 hours of delivery.</p>'},
-  privacy:{title:'Privacy Policy',body:'<p>Lanika Designs collects only the information you provide during checkout (name, phone, address) to fulfil your order. We do not sell or share your data with third parties.</p>'},
-  terms:{title:'Terms of Service',body:'<p>By placing an order you agree to provide accurate delivery details and to our standard dispatch and return terms. Custom-stitched orders are non-refundable once cutting has begun.</p>'}
+const POLICIES = {
+  shipping: {
+    title: 'Shipping & Returns',
+    body: `
+      <p><strong>Dispatch.</strong> Ready-to-dispatch pieces leave our Sultan Bathery store within 1–2 working days. Custom-stitched, bridal and made-to-order pieces have timelines confirmed personally on WhatsApp.</p>
+      <p><strong>Delivery.</strong> Kerala: 2–4 working days. Rest of India: 4–7 working days. UAE & GCC: 7–12 working days. Tracking details are shared on WhatsApp once dispatched.</p>
+      <p><strong>Exchange & Returns.</strong> Unused, unwashed pieces with original tags may be returned or exchanged within 3 days of delivery. Custom-stitched, altered and bridal pieces are non-returnable. Return shipping is borne by the customer unless the piece arrived damaged or incorrect.</p>
+      <p><strong>Damaged or wrong items.</strong> Please share an unboxing photo or video on WhatsApp within 24 hours of delivery and we will arrange a replacement or refund.</p>
+    `
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    body: `
+      <p><strong>What we collect.</strong> Only the name, phone number and delivery address you enter at checkout — used solely to fulfil and deliver your order.</p>
+      <p><strong>How orders are placed.</strong> Checkout opens WhatsApp with your bag details pre-filled. Payment and confirmation are handled directly between you and Lanika Designs.</p>
+      <p><strong>What we never do.</strong> We do not collect card or banking details, we do not sell or rent your information, and we do not run advertising trackers on this site.</p>
+      <p><strong>Local storage.</strong> Your shopping bag is saved in your own browser so it survives a refresh. You can clear it any time by emptying the bag or clearing browser data.</p>
+      <p><strong>Store photos.</strong> Images uploaded through the owner dashboard are stored in our secure Firebase database and used only to display products on this website.</p>
+      <p><strong>Your rights.</strong> Write to us on WhatsApp at +91 95677 25500 to request a copy or deletion of any information we hold about you.</p>
+    `
+  },
+  terms: {
+    title: 'Terms of Service',
+    body: `
+      <p><strong>Pricing.</strong> All prices are listed in Indian Rupees (INR) and may change without notice. The price shown at the time of order confirmation on WhatsApp is the price that applies.</p>
+      <p><strong>Product appearance.</strong> Handpicked fabrics and hand-embroidered pieces vary slightly in tone and finish. Minor colour variation between screen and fabric is normal and not a defect.</p>
+      <p><strong>Orders.</strong> An order is confirmed only once acknowledged by Lanika Designs on WhatsApp. Items in your bag are not reserved until confirmed.</p>
+      <p><strong>Custom stitching.</strong> Bespoke, bridal and Eid pieces require a confirmed slot and advance. Measurements approved by you are final — we cannot accept returns on made-to-measure garments.</p>
+      <p><strong>Availability.</strong> Stock is limited and handpicked. If a piece sells out after you enquire, we will offer an alternative or a full refund of any advance paid.</p>
+      <p><strong>Governing law.</strong> These terms are governed by the laws of India, with jurisdiction in Wayanad, Kerala.</p>
+    `
+  }
 };
 
-/* ---------- EVENT LISTENERS ---------- */
-document.addEventListener('DOMContentLoaded',()=>{
-  boot();
+function openPolicy(key){
+  const p = POLICIES[key];
+  if(!p) return;
+  $('#policyTitle').textContent = p.title;
+  $('#policyBody').innerHTML = p.body;
+  $('#policyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePolicyModal(){
+  $('#policyModal').classList.remove('open');
+  if(!$('#bagDrawer').classList.contains('open') && !$('#quickViewModal').classList.contains('open')){
+    document.body.style.overflow = '';
+  }
+}
 
-  $('#searchToggle').onclick=openSearch;
-  $('#searchClose').onclick=closeSearch;
-  $('#searchInput').oninput=e=>doSearch(e.target.value);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSearch(); closeBag(); $('#policyModal').classList.remove('open'); } });
+/* ---------- GLOBAL EVENT WIRING ---------- */
+function bindGlobalEvents(){
 
-  $('#bagToggle').onclick=openBag;
-  $('#bagClose').onclick=closeBag;
-  $('#placeOrderBtn').onclick=placeOrder;
+  /* Menu + search */
+  $('#menuToggle').onclick = toggleMobileNav;
+  $('#searchToggle').onclick = openSearch;
+  $('#searchClose').onclick = closeSearch;
+  $('#searchInput').oninput = e => doSearch(e.target.value);
 
-  $('#adminToggle').onclick=openAdmin;
-  $('#footerAdminBtn').onclick=openAdmin;
-  $('#adminLoginBtn').onclick=adminLogin;
-  $('#adminPasswordInput').onkeydown=e=>{ if(e.key==='Enter') adminLogin(); };
-  $('#adminLogoutBtn').onclick=()=>{ isAdmin=false; $('#adminShell').style.display='none'; $('#adminLogin').style.display='flex'; };
+  /* Bag */
+  $('#bagToggle').onclick = openBag;
+  $('#bagClose').onclick = closeBag;
+  $('#bagBackdrop').onclick = closeBag;
+  $('#placeOrderBtn').onclick = placeOrder;
 
-  $$('.admin-tab-btn[data-tab]').forEach(b=>b.onclick=()=>{ if(b.classList.contains('locked')) return; renderAdminTab(b.dataset.tab); });
+  /* Owner login */
+  $('#adminToggle').onclick = openAdmin;
+  $('#footerAdminBtn').onclick = openAdmin;
+  $('#adminLoginBtn').onclick = adminLogin;
+  $('#adminPasswordInput').onkeydown = e => { if(e.key === 'Enter') adminLogin(); };
 
-  $$('[data-modal]').forEach(b=>b.onclick=()=>{
-    const k=b.dataset.modal; const m=$('#policyModal');
-    $('#policyTitle').textContent=POLICIES[k].title; $('#policyBody').innerHTML=POLICIES[k].body; m.classList.add('open');
+  $('#adminLogoutBtn').onclick = ()=>{
+    $('#adminOverlay').classList.remove('open');
+    $('#adminShell').style.display = 'none';
+    $('#adminLogin').style.display = 'flex';
+    $('#adminPasswordInput').value = '';
+    isAdmin = false;
+    $('#tabPhotosBtn').classList.add('locked');
+    $('#tabSecurityBtn').classList.add('locked');
+    toast('Signed out');
+  };
+
+  $$('.admin-tab-btn[data-tab]').forEach(b=>{
+    b.onclick = ()=>{
+      if(b.classList.contains('locked')) return;
+      renderAdminTab(b.dataset.tab);
+    };
   });
-  $('#policyClose').onclick=()=>$('#policyModal').classList.remove('open');
 
-  $$('.header-nav a[data-filter]').forEach(a=>a.onclick=e=>{
-    e.preventDefault();
-    activeCategory=a.dataset.filter; activeFabric='All'; activeSize='All';
-    renderFilters(); renderProducts();
-    document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'});
+  /* Quick view */
+  $('#qvClose').onclick = closeQuickView;
+  $('#quickViewModal').onclick = e => { if(e.target === $('#quickViewModal')) closeQuickView(); };
+  $('#qvAddBtn').onclick = ()=>{
+    if(!qvProduct) return;
+    const sizes = (qvProduct.sizes && qvProduct.sizes.length) ? qvProduct.sizes : ['Free Size'];
+    if(sizes.length > 1 && !qvSize){ toast('Please select a size'); return; }
+    addToCart(qvProduct, qvSize);
+    toast('Added to bag');
+    closeQuickView();
+    openBag();
+  };
+
+  /* Policy modals */
+  $$('[data-modal]').forEach(btn=>{
+    btn.onclick = () => openPolicy(btn.dataset.modal);
   });
-});
+  $('#policyClose').onclick = closePolicyModal;
+  $('#policyModal').onclick = e => { if(e.target === $('#policyModal')) closePolicyModal(); };
+
+  /* Header nav — anchor links close the mobile menu; category links apply a filter */
+  $$('#headerNav a').forEach(a=>{
+    a.onclick = e => {
+      const f = a.dataset.filter;
+      if(f){
+        e.preventDefault();
+        applyCategoryFilter(f);
+        return;
+      }
+      closeMobileNav();
+    };
+  });
+
+  /* Close overlays on Escape */
+  document.addEventListener('keydown', e=>{
+    if(e.key !== 'Escape') return;
+    closeSearch();
+    closeQuickView();
+    closeBag();
+    closePolicyModal();
+  });
+}
+
+/* ---------- START ---------- */
+bindGlobalEvents();
+boot();
 </script>
 </body>
 </html>
