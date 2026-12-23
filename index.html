@@ -720,7 +720,14 @@ function isValidImageUrl(u, allowData){
   try{ const url=new URL(u); return url.protocol==='http:'||url.protocol==='https:'; }catch(e){ return false; }
 }
 async function fbGet(path){ try{ const r=await fetch(`${DB_URL}/${path}.json`); if(!r.ok) throw 0; return await r.json(); }catch(e){ return null; } }
-async function fbPut(path,data){ try{ await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }catch(e){} }
+async function fbPut(path,data){
+  const r = await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok){
+    const errText = await r.text();
+    throw new Error(`Firebase ${r.status}: ${errText}`);
+  }
+  return r.json();
+}
 
 async function compressImage(file,maxW=800,quality=0.82){
   return new Promise((resolve,reject)=>{
@@ -805,7 +812,7 @@ function applyLanguage(){
     const val = t(key);
     if(val) el.innerHTML = val;
   });
-  const hb = $('#heroBtn'); if(hb) hb.textContent = t('shopNow');
+  const hb = $('#heroBtn'); if(hb) hb.textContent = settings.heroBtnText || t('shopNow');
   $$('#langSwitch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===currentLang));
   $('#langPopup').classList.remove('open');
   renderProducts();
@@ -901,6 +908,8 @@ function renderAll(){
   $('#heroImage').src = settings.heroImage || IMG.hero;
   $('#heroHeadline').textContent = settings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
   $('#heroSubtitle').textContent = settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
+  const hb = $('#heroBtn');
+  if(hb) hb.textContent = settings.heroBtnText || t('shopNow');
   $('#customBannerImage').src = settings.customBanner || IMG.stitching;
   $('#rinuPortrait').src = settings.rinuPortrait || IMG.rinu;
   $('#storeImage').src = settings.storeImage || IMG.store;
@@ -1384,11 +1393,26 @@ function bindAdminEvents(tab){
     let newHero=null;
     $('#sdHeroInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; newHero=await compressImage(f,1200); $('#sdHeroPrev').src=newHero; $('#sdHeroPrev').style.display='block'; };
     $('#sdSaveHero').onclick=async()=>{
-      if(newHero) settings.heroImage=newHero;
-      settings.heroHeadline=$('#sdHeroHeadline').value.trim()||DEFAULT_SETTINGS.heroHeadline;
-      settings.heroSubtitle=$('#sdHeroSubtitle').value.trim()||DEFAULT_SETTINGS.heroSubtitle;
-      settings.heroBtnText=$('#sdHeroBtn').value.trim()||'Shop Now';
-      await fbPut('site_settings',settings); renderAll(); toast('Hero saved');
+      const prev = {
+        heroImage: settings.heroImage,
+        heroHeadline: settings.heroHeadline,
+        heroSubtitle: settings.heroSubtitle,
+        heroBtnText: settings.heroBtnText
+      };
+      try{
+        if(newHero) settings.heroImage=newHero;
+        settings.heroHeadline=$('#sdHeroHeadline').value.trim()||DEFAULT_SETTINGS.heroHeadline;
+        settings.heroSubtitle=$('#sdHeroSubtitle').value.trim()||DEFAULT_SETTINGS.heroSubtitle;
+        settings.heroBtnText=$('#sdHeroBtn').value.trim()||'Shop Now';
+        await fbPut('site_settings',settings);
+        newHero = null;
+        renderAll();
+        toast('Hero saved');
+      }catch(err){
+        Object.assign(settings, prev);
+        console.error(err);
+        toast('Save failed — check Firebase Rules/Console');
+      }
     };
     $('#sdSaveAnim').onclick=async()=>{ settings.animation=$('#sdAnim').value; settings.animationSpeed=$('#sdSpeed').value; await fbPut('site_settings',settings); applyTheme(); toast('Animation saved'); };
     $('#sdSaveTheme').onclick=async()=>{ settings.themeAccent=$('#sdAccent').value; settings.footerBg=$('#sdFooterBg').value; settings.themeFontHeading=$('#sdFontHeading').value; settings.themeFontBody=$('#sdFontBody').value; await fbPut('site_settings',settings); applyTheme(); toast('Theme saved'); };
