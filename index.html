@@ -178,34 +178,12 @@ html[lang="ml"] .section-sub,html[lang="ml"] .filter-btn,html[lang="ml"] .produc
 .split-content p{font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:28px;max-width:480px}
 .split-buttons{display:flex;flex-wrap:wrap;gap:12px}
 
-<!-- TESTIMONIALS + STORE -->
-<section class="section" id="our-store">
-  <div class="container">
-    <h2 class="section-title" data-i18n="testimonials">What Our Customers Say</h2>
-    <p class="section-sub" data-i18n="testimonialsSub">Loved across Kerala, India & UAE</p>
-
-    <!-- GOOGLE REVIEWS WIDGET SLOT -->
-    <div id="googleReviewsWidget" style="margin-bottom:32px">
-      <!-- PASTE YOUR ELFSIGHT / FEATURABLE / TRUSTINDEX EMBED CODE BELOW THIS LINE -->
-      
-      <!-- PASTE ABOVE THIS LINE -->
-      <div class="testimonial-grid" id="testimonialGrid"></div>
-    </div>
-
-    <script>
-      (function() {
-        const slot = document.getElementById('googleReviewsWidget');
-        const fallback = document.getElementById('testimonialGrid');
-        if (slot && fallback && slot.children.length > 1) {
-          fallback.style.display = 'none';
-        }
-      })();
-    </script>
-
-    <div style="text-align:center;margin-bottom:48px">
-      <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Leave a Review on Google</a>
-    </div>
-  </div>
+/* Testimonials */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:60px}
+.testimonial{border:1px solid var(--line);padding:28px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:12px}
+.testimonial p{font-family:var(--serif);font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px}
+.testimonial .author{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* Trust */
 .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
