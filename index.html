@@ -97,7 +97,6 @@ html[lang="ml"] .serif,html[lang="ml"] h1,html[lang="ml"] h2,html[lang="ml"] h3,
 html[lang="ml"] .section-sub,html[lang="ml"] .filter-btn,html[lang="ml"] .product-tag{letter-spacing:0;font-weight:500}
 .lang-switch button.active{background:var(--accent);color:#fff}
 
-
 /* Search */
 #searchOverlay{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:200;display:none;flex-direction:column;align-items:center;padding:120px 24px 24px}
 #searchOverlay.open{display:flex}
@@ -179,6 +178,9 @@ html[lang="ml"] .section-sub,html[lang="ml"] .filter-btn,html[lang="ml"] .produc
 .split-buttons{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Testimonials */
+.g-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 28px;text-align:left}.g-card{border:1px solid var(--line);padding:22px}.g-card p{font-size:15px;line-height:1.5;margin:8px 0 12px}.g-card .author{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.g-rating{font-size:14px;color:var(--muted);margin-top:4px}@media(max-width:900px){.g-list{grid-template-columns:1fr}}
+.google-reviews{text-align:center;padding:20px 0 60px}.g-badge{display:inline-flex;align-items:center;gap:14px}.google-reviews .g-badge>div{text-align:left}
+
 .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:60px}
 .testimonial{border:1px solid var(--line);padding:28px}
 .stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:12px}
@@ -191,7 +193,7 @@ html[lang="ml"] .section-sub,html[lang="ml"] .filter-btn,html[lang="ml"] .produc
 .trust-item h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
 .trust-item p{font-size:11px;color:var(--muted)}
 
-/* Footer — cream like ihadesigns.in */
+/* Footer */
 footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32px}
 .footer-logo{width:56px;height:56px;border-radius:9999px!important;border:1px solid var(--gold);overflow:hidden;margin-bottom:16px;background:#fff}
 .footer-logo img{width:100%;height:100%;object-fit:cover}
@@ -251,7 +253,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 .qv-meta{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px}
 .qv-sizes-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
 .qv-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-
 
 .stock-badge{display:inline-block;margin-top:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .stock-badge.low{color:#8B2635}
@@ -402,7 +403,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 
 <!-- SEARCH OVERLAY -->
 <div id="searchOverlay">
-  <button class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+  <button class="search-close" id="searchClose" aria-label="Close search">×</button>
   <div class="search-box"><input type="text" id="searchInput" placeholder="Search by code, fabric or style..." autocomplete="off"></div>
   <div class="search-results" id="searchResults"></div>
 </div>
@@ -476,9 +477,25 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 <!-- TESTIMONIALS + STORE -->
 <section class="section" id="our-store">
   <div class="container">
-    <h2 class="section-title" data-i18n="testimonials">What Our Customers Say</h2>
-    <p class="section-sub" data-i18n="testimonialsSub">Loved across Kerala, India & UAE</p>
-    <div class="testimonial-grid" id="testimonialGrid"></div>
+    <div class="google-reviews" id="googleReviewsWrap">
+      <div class="g-badge">
+        <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        <div>
+          <h2 class="section-title" style="margin:0;text-align:left">Google Reviews</h2>
+          <div class="stars" style="margin:6px 0 0">★★★★★</div>
+        </div>
+      </div>
+      <p class="section-sub" style="margin:14px 0 22px;display:none" id="gRevSub">See what our customers say about Lanika Designs on Google</p>
+      <!-- Elfsight Google Reviews | Lanika Designs -->
+      <script src="https://elfsightcdn.com/platform.js" async></script>
+      <div id="elfsightBox"><div class="elfsight-app-f26e16b4-4780-454d-8fe9-4be736b5063d" data-elfsight-app-lazy></div></div>
+      <div class="g-list" id="googleReviewsList" style="display:none"></div>
+      <div class="split-buttons" style="justify-content:center;margin-top:28px">
+        <a id="gReadBtn" href="https://www.google.com/maps/search/?api=1&query=Lanika+Designs+Sultan+Bathery+Wayanad" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read Reviews on Google</a>
+        <a id="gWriteBtn" href="https://www.google.com/maps/search/?api=1&query=Lanika+Designs+Sultan+Bathery+Wayanad" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Write a Review</a>
+      </div>
+    </div>
+    <div class="testimonial-grid" id="testimonialGrid" style="display:none"></div>
   </div>
   <div class="split" style="border-top:1px solid var(--line)">
     <div class="split-content">
@@ -525,7 +542,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
     </div>
     <div>
       <h5 data-i18n="footerHelp">Help</h5>
-      <button class="footer-link" data-modal="shipping" data-i18n="shippingReturns">Shipping &amp; Returns</button><br>
+      <button class="footer-link" data-modal="shipping" data-i18n="shippingReturns">Shipping & Returns</button><br>
       <button class="footer-link" data-modal="privacy" data-i18n="privacyPolicy">Privacy Policy</button><br>
       <button class="footer-link" data-modal="terms" data-i18n="termsService">Terms of Service</button>
     </div>
@@ -564,7 +581,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 <!-- QUICK VIEW -->
 <div class="modal-overlay" id="quickViewModal">
   <div class="modal qv-modal">
-    <button class="modal-close" id="qvClose" aria-label="Close quick view">&times;</button>
+    <button class="modal-close" id="qvClose" aria-label="Close quick view">×</button>
     <div class="qv-grid">
       <div class="qv-media" id="qvMedia"><img id="qvImg1" src="" alt=""><img id="qvImg2" src="" alt=""></div>
       <div class="qv-info">
@@ -581,7 +598,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 </div>
 
 <!-- POLICY -->
-<div class="modal-overlay" id="policyModal"><div class="modal"><button class="modal-close" id="policyClose" aria-label="Close">&times;</button><h3 id="policyTitle"></h3><div id="policyBody"></div></div></div>
+<div class="modal-overlay" id="policyModal"><div class="modal"><button class="modal-close" id="policyClose" aria-label="Close">×</button><h3 id="policyTitle"></h3><div id="policyBody"></div></div></div>
 
 <!-- LANGUAGE POPUP -->
 <div id="langPopup">
@@ -600,9 +617,10 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
   <div class="admin-login" id="adminLogin">
     <div class="admin-login-card">
       <h2>Lanika Studio</h2>
-      <p>Control Center</p>
-      <input type="password" id="adminPasswordInput" placeholder="Master Password or Staff PIN">
-      <button class="btn" id="adminLoginBtn" style="width:100%">Enter</button>
+      <p>Control Center · Firebase Sign-In</p>
+      <input type="email" id="adminEmailInput" placeholder="Admin Email" autocomplete="email">
+      <input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="current-password">
+      <button class="btn" id="adminLoginBtn" style="width:100%">Sign In</button>
     </div>
   </div>
   <div class="admin-shell" id="adminShell" style="display:none">
@@ -612,8 +630,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
       <button class="admin-tab-btn" data-tab="inventory">Inventory</button>
       <button class="admin-tab-btn" data-tab="announcement">Announcement</button>
       <button class="admin-tab-btn" data-tab="siteDesign">Site Design</button>
-      <button class="admin-tab-btn locked" data-tab="photos" id="tabPhotosBtn">All Website Photos</button>
-      <button class="admin-tab-btn locked" data-tab="security" id="tabSecurityBtn">Staff &amp; Security</button>
+      <button class="admin-tab-btn" data-tab="photos" id="tabPhotosBtn">All Website Photos</button>
       <button class="admin-tab-btn" id="adminLogoutBtn" style="margin-top:auto;color:#e55">Logout</button>
     </div>
     <div class="admin-main" id="adminMain"></div>
@@ -622,11 +639,26 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 
 <div id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 /* ============================================================
    FIREBASE CONFIG — REGIONAL ENDPOINT (Asia-Southeast-1)
    ============================================================ */
 const DB_URL = 'https://lanika-designs-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+/* Replace with your Firebase Web App config from Project Settings */
+const FIREBASE_CONFIG = {
+  apiKey: 'YOUR_FIREBASE_API_KEY',
+  authDomain: 'lanika-designs.firebaseapp.com',
+  databaseURL: DB_URL,
+  projectId: 'lanika-designs',
+  appId: 'YOUR_FIREBASE_APP_ID'
+};
+if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+const authClient = firebase.auth();
+let authUser = null;
+authClient.onAuthStateChanged(u => { authUser = u; });
 
 /* ---------- DEFAULT IMAGES ---------- */
 const IMG = {
@@ -709,15 +741,9 @@ const DEFAULT_SETTINGS = {
   footerBg: '#f2e2d2'
 };
 
-const DEFAULT_AUTH = {
-  masterPassword:'2550',
-  staff:[{name:'Staff',pin:'1111',role:'staff',disabled:false}]
-};
-
 /* ---------- STATE ---------- */
 let products = [];
 let settings = {...DEFAULT_SETTINGS};
-let auth = {...DEFAULT_AUTH};
 let cart = [];
 let activeCategory = 'All';
 let activeFabric = 'All';
@@ -738,7 +764,6 @@ const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('
 const fmt = n => 'Rs. ' + Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid = () => 'LNK-' + Math.floor(100 + Math.random()*900);
 
-
 function normalizeStock(val){
   const n = Number(val);
   return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
@@ -751,7 +776,6 @@ function stockBadgeHtml(p){
   if(stock <= 3) return `<div class="stock-badge low">Only ${stock} pc${stock===1?'':'s'} left</div>`;
   return `<div class="stock-badge ok">${stock} pcs left</div>`;
 }
-
 
 let activeCameraStream = null;
 function stopAdminCamera(){
@@ -809,16 +833,31 @@ function renderColorChips(colors){
   }).join('')}</div>`;
 }
 
-const escapeHtml = v => String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const escapeHtml = v => String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[ch]));
 
 function isValidImageUrl(u, allowData){
   if(!u) return false;
   if(allowData && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(u)) return true;
   try{ const url=new URL(u); return url.protocol==='http:'||url.protocol==='https:'; }catch(e){ return false; }
 }
-async function fbGet(path){ try{ const r=await fetch(`${DB_URL}/${path}.json`); if(!r.ok) throw 0; return await r.json(); }catch(e){ return null; } }
-async function fbPut(path,data){
-  const r = await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+async function fbGet(path){
+  try{
+    const r = await fetch(`${DB_URL}/${path}.json`);
+    if(!r.ok) throw 0;
+    return await r.json();
+  }catch(e){
+    return null;
+  }
+}
+async function fbPut(path, data){
+  const user = authUser || authClient.currentUser;
+  if(!user) throw new Error('Sign in required to save changes.');
+  const token = await user.getIdToken();
+  const r = await fetch(`${DB_URL}/${path}.json?auth=${encodeURIComponent(token)}`,{
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  });
   if(!r.ok){
     const errText = await r.text();
     throw new Error(`Firebase ${r.status}: ${errText}`);
@@ -872,13 +911,9 @@ const I18N = {
     welcomeText:'Choose your preferred language / നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
     announcementEn:'SIMPLY ELEGANT FOR EVERY WOMAN · KERALA, ALL-INDIA & UAE SHIPPING AVAILABLE',
     searchPlaceholder:'Search by code, fabric or style...',
-    pcsLeft:'pcs left',
-    onlyLeft:'left',
-    outOfStockCount:'0 pcs left · Sold Out',
-    selectColor:'Select Color',
-    colorsLabel:'Colors',
-    openCamera:'Open Camera View (Check Fabric Colors)',
-    closeCamera:'Close Camera View'
+    pcsLeft:'pcs left', onlyLeft:'left', outOfStockCount:'0 pcs left · Sold Out',
+    selectColor:'Select Color', colorsLabel:'Colors',
+    openCamera:'Open Camera View (Check Fabric Colors)', closeCamera:'Close Camera View'
   },
   ml: {
     home:'ഹോം', newArrivals:'പുതിയ വരവുകൾ', ethnic:'എത്നിക് & ഫെസ്റ്റീവ്', modest:'മോഡസ്റ്റ് വെയർ',
@@ -908,13 +943,9 @@ const I18N = {
     welcomeText:'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
     announcementMl:'ഓരോ സ്ത്രീക്കും ലളിതമായ സൗന്ദര്യം · കേരളം, ഇന്ത്യ & യുഎഇ ഷിപ്പിംഗ് ലഭ്യമാണ്',
     searchPlaceholder:'കോഡ്, ഫാബ്രിക് അല്ലെങ്കിൽ ശൈലി തിരയുക...',
-    pcsLeft:'എണ്ണം ബാക്കിയുണ്ട്',
-    onlyLeft:'മാത്രം ബാക്കിയുണ്ട്',
-    outOfStockCount:'0 എണ്ണം ബാക്കി · വിറ്റുപോയി',
-    selectColor:'നിറം തിരഞ്ഞെടുക്കുക',
-    colorsLabel:'നിറങ്ങൾ',
-    openCamera:'ക്യാമറ വ്യൂ തുറക്കുക (നിറം പരിശോധിക്കാൻ)',
-    closeCamera:'ക്യാമറ അടയ്ക്കുക'
+    pcsLeft:'എണ്ണം ബാക്കിയുണ്ട്', onlyLeft:'മാത്രം ബാക്കിയുണ്ട്', outOfStockCount:'0 എണ്ണം ബാക്കി · വിറ്റുപോയി',
+    selectColor:'നിറം തിരഞ്ഞെടുക്കുക', colorsLabel:'നിറങ്ങൾ',
+    openCamera:'ക്യാമറ വ്യൂ തുറക്കുക (നിറം പരിശോധിക്കാൻ)', closeCamera:'ക്യാമറ അടയ്ക്കുക'
   }
 };
 function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
@@ -929,16 +960,13 @@ function applyLanguage(){
   });
   const ann = $('#announcement');
   if(ann){
-    if(currentLang === 'ml'){
-      ann.textContent = settings.announcementMl || t('announcementMl');
-    } else {
-      ann.textContent = settings.announcement || DEFAULT_ANNOUNCEMENT;
-    }
+    ann.textContent = currentLang === 'ml'
+      ? (settings.announcementMl || t('announcementMl'))
+      : (settings.announcement || DEFAULT_ANNOUNCEMENT);
   }
   const si = $('#searchInput');
   if(si) si.placeholder = t('searchPlaceholder');
-  const hh = $('#heroHeadline');
-  const hs = $('#heroSubtitle');
+  const hh = $('#heroHeadline'), hs = $('#heroSubtitle');
   if(currentLang === 'ml'){
     if(hh) hh.textContent = settings.heroHeadlineMl || 'നിങ്ങളുടെ ലളിതമായ സൗന്ദര്യം';
     if(hs) hs.textContent = settings.heroSubtitleMl || 'ഓരോ സ്ത്രീക്കും ലളിതമായ എത്നിക്, മോഡസ്റ്റ് & വെസ്റ്റേൺ വെയറുകൾ';
@@ -946,7 +974,8 @@ function applyLanguage(){
     if(hh) hh.textContent = settings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
     if(hs) hs.textContent = settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
   }
-  const hb = $('#heroBtn'); if(hb) hb.textContent = currentLang === 'ml' ? (settings.heroBtnTextMl || t('shopNow')) : (settings.heroBtnText || t('shopNow'));
+  const hb = $('#heroBtn');
+  if(hb) hb.textContent = currentLang === 'ml' ? (settings.heroBtnTextMl || t('shopNow')) : (settings.heroBtnText || t('shopNow'));
   $$('#langSwitch button').forEach(b=>{
     const isActive = b.dataset.lang===currentLang;
     b.classList.toggle('active', isActive);
@@ -960,10 +989,7 @@ function applyLanguage(){
 }
 
 /* ---------- LANGUAGE POPUP ---------- */
-function showLangPopupIfNeeded(){
-  if(currentLang) return;
-  $('#langPopup').classList.add('open');
-}
+function showLangPopupIfNeeded(){ if(!currentLang) $('#langPopup').classList.add('open'); }
 function bindLangPopup(){
   $$('#langPopup [data-pick-lang]').forEach(b=>{
     b.onclick = ()=>{
@@ -998,38 +1024,27 @@ function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); 
 /* ---------- BOOT ---------- */
 async function boot(){
   loadCart();
-  const [p,s,a] = await Promise.all([ fbGet('products'), fbGet('site_settings'), fbGet('auth_settings') ]);
+  const [p,s] = await Promise.all([ fbGet('products'), fbGet('site_settings') ]);
 
-  if(!p || Object.keys(p).length===0){
-    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
-  } else {
+  if(p && Object.keys(p).length>0){
     products = Object.values(p).map(prod=>({...prod, malayalamName: prod.malayalamName||'', description: prod.description||''}));
+  } else {
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
   }
 
-  if(!s || Object.keys(s).length===0){
-    settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-    await fbPut('site_settings', settings);
-  } else {
+  if(s && Object.keys(s).length>0){
     settings = {...DEFAULT_SETTINGS, ...s};
     if(!Array.isArray(settings.categoryTiles)||!settings.categoryTiles.length) settings.categoryTiles=JSON.parse(JSON.stringify(DEFAULT_CATEGORY_TILES));
     if(!Array.isArray(settings.fabricTiles)||!settings.fabricTiles.length) settings.fabricTiles=JSON.parse(JSON.stringify(DEFAULT_FABRIC_TILES));
     if(!Array.isArray(settings.testimonials)||!settings.testimonials.length) settings.testimonials=JSON.parse(JSON.stringify(DEFAULT_TESTIMONIALS));
+  } else {
+    settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   }
-
-  if(a && a.masterPassword){ auth = a; }
-  else { auth = JSON.parse(JSON.stringify(DEFAULT_AUTH)); await fbPut('auth_settings', auth); }
-
-  if(!Array.isArray(auth.staff)) auth.staff = [];
-  auth.staff = auth.staff.map(s=>({name:s.name, pin:String(s.pin), role:s.role||'staff', disabled:!!s.disabled}));
 
   applyTheme();
   renderAll();
-  if(currentLang){
-    applyLanguage();
-  } else {
-    showLangPopupIfNeeded();
-  }
+  if(currentLang) applyLanguage();
+  else showLangPopupIfNeeded();
 }
 
 /* ---------- THEME ---------- */
@@ -1065,6 +1080,7 @@ function renderAll(){
   renderCategoryTiles();
   renderFabricTiles();
   renderTestimonials();
+  renderGoogleReviews();
   renderFilters();
   renderProducts();
   renderBag();
@@ -1097,6 +1113,22 @@ function renderFabricTiles(){
     el.onclick = ()=>applyFabricFilter(el.dataset.tileFab);
     el.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); applyFabricFilter(el.dataset.tileFab); } };
   });
+}
+
+let _gCache=null;
+async function renderGoogleReviews(){
+  const wrap=document.getElementById('googleReviewsWrap'); if(!wrap) return;
+  wrap.style.display = settings.showGoogleReviews===false ? 'none' : '';
+  const pid=(settings.googlePlaceId||'ChIJL-QZ-1cJpjsRpjoaWXNoxIY').trim();
+  if(pid){
+    $('#gReadBtn').href='https://search.google.com/local/reviews?placeid='+encodeURIComponent(pid);
+    $('#gWriteBtn').href='https://search.google.com/local/writereview?placeid='+encodeURIComponent(pid);
+  }
+  const tg=document.getElementById('testimonialGrid');
+  const man=settings.reviewMode==='manual';
+  if(tg) tg.style.display=man?'':'none';
+  const eb=document.getElementById('elfsightBox');
+  if(eb) eb.style.display=man?'none':'';
 }
 function renderTestimonials(){
   const list = settings.testimonials || DEFAULT_TESTIMONIALS;
@@ -1229,7 +1261,7 @@ function renderBag(){
         <div class="bag-qty"><button type="button" data-dec="${escapeHtml(c.key)}">−</button><span>${c.qty}</span><button type="button" data-inc="${escapeHtml(c.key)}">+</button></div>
         <p class="bag-line-price">${fmt(c.price*c.qty)}</p>
       </div>
-      <button type="button" class="bag-item-remove" data-remove="${escapeHtml(c.key)}">&times;</button>
+      <button type="button" class="bag-item-remove" data-remove="${escapeHtml(c.key)}">×</button>
     </div>`).join('');
   $$('#bagItems [data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
   $$('#bagItems [data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
@@ -1267,20 +1299,28 @@ function doSearch(q){
 function toggleMobileNav(){ $('#headerNav').classList.toggle('mobile-open'); }
 function closeMobileNav(){ $('#headerNav').classList.remove('mobile-open'); }
 
-/* ---------- ADMIN ---------- */
+/* ---------- ADMIN (FIREBASE AUTH) ---------- */
 function openAdmin(){ $('#adminOverlay').classList.add('open'); }
 async function adminLogin(){
-  const val=$('#adminPasswordInput').value.trim(); if(!val) return;
-  const master=String(auth.masterPassword||'2550');
-  if(val===master){ isAdmin=true; isSuperAdmin=true; enterAdmin(); return; }
-  const found=(auth.staff||[]).find(s=>!s.disabled && String(s.pin)===val);
-  if(found){ isAdmin=true; isSuperAdmin=(found.role==='superadmin'); enterAdmin(); return; }
-  toast('Invalid password or PIN');
+  const email = $('#adminEmailInput').value.trim();
+  const pass = $('#adminPasswordInput').value;
+  if(!email || !pass){ toast('Enter email and password'); return; }
+  try{
+    const cred = await authClient.signInWithEmailAndPassword(email, pass);
+    authUser = cred.user;
+    isAdmin = true;
+    isSuperAdmin = true;
+    $('#adminEmailInput').value = '';
+    $('#adminPasswordInput').value = '';
+    enterAdmin();
+    toast(`Signed in as ${cred.user.email}`);
+  }catch(err){
+    toast(err.message || 'Sign-in failed');
+  }
 }
 function enterAdmin(){
-  $('#adminLogin').style.display='none'; $('#adminShell').style.display='flex'; $('#adminPasswordInput').value='';
-  if(isSuperAdmin){ $('#tabPhotosBtn').classList.remove('locked'); $('#tabSecurityBtn').classList.remove('locked'); }
-  else { $('#tabPhotosBtn').classList.add('locked'); $('#tabSecurityBtn').classList.add('locked'); }
+  $('#adminLogin').style.display='none';
+  $('#adminShell').style.display='flex';
   renderAdminTab('add');
 }
 
@@ -1293,7 +1333,6 @@ function renderAdminTab(tab){
   if(tab==='announcement') m.innerHTML=adminAnnouncementHTML();
   if(tab==='siteDesign') m.innerHTML=adminSiteDesignHTML();
   if(tab==='photos') m.innerHTML=adminPhotosHTML();
-  if(tab==='security') m.innerHTML=adminSecurityHTML();
   bindAdminEvents(tab);
 }
 
@@ -1336,7 +1375,7 @@ function adminAddHTML(){
   </div>`;
 }
 
-/* ---------- INVENTORY (with EDIT) ---------- */
+/* ---------- INVENTORY ---------- */
 function adminInventoryHTML(){
   return `<h2>Inventory</h2><p class="sub">Manage all listed outfits</p>
   <div class="admin-card">${products.map(p=>`
@@ -1351,7 +1390,7 @@ function adminInventoryHTML(){
     </div>`).join('')}</div>`;
 }
 
-/* ---------- EDIT OUTFIT PAGE ---------- */
+/* ---------- EDIT OUTFIT ---------- */
 function renderEditPage(id){
   const p=products.find(x=>x.id===id); if(!p) return;
   const m=$('#adminMain');
@@ -1399,25 +1438,29 @@ function renderEditPage(id){
   $('#eImageInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; newImageData=await compressImage(f,800); $('#eImagePreview').src=newImageData; $('#eImagePreview').style.display='block'; };
 
   $('#eSaveBtn').onclick=async()=>{
-    const name=$('#eName').value.trim(); if(!name){ toast('Enter a name'); return; }
-    p.name=name.toUpperCase();
-    p.malayalamName=$('#eMalName').value.trim();
-    p.id=$('#eCode').value.trim()||p.id;
-    p.category=$('#eCategory').value;
-    p.fabric=$('#eFabric').value.trim()||'—';
-    p.sizes=$('#eSizes').value.split(',').map(s=>s.trim()).filter(Boolean);
-    p.colors=parseColors($('#eColors').value);
-    p.price=Number($('#ePrice').value)||0;
-    p.oldPrice=Number($('#eOldPrice').value)||0;
-    p.description=$('#eDesc').value.trim();
-    const rawStock = $('#eStockCount').value.trim();
-    p.stock = rawStock === '' ? null : normalizeStock(rawStock);
-    p.soldOut = ($('#eStock').value==='sold') || (p.stock === 0);
-    if(newImageData) p.image=newImageData;
-    await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
-    toast('Outfit saved');
-    renderAll();
-    renderAdminTab('inventory');
+    try{
+      const name=$('#eName').value.trim(); if(!name){ toast('Enter a name'); return; }
+      p.name=name.toUpperCase();
+      p.malayalamName=$('#eMalName').value.trim();
+      p.id=$('#eCode').value.trim()||p.id;
+      p.category=$('#eCategory').value;
+      p.fabric=$('#eFabric').value.trim()||'—';
+      p.sizes=$('#eSizes').value.split(',').map(s=>s.trim()).filter(Boolean);
+      p.colors=parseColors($('#eColors').value);
+      p.price=Number($('#ePrice').value)||0;
+      p.oldPrice=Number($('#eOldPrice').value)||0;
+      p.description=$('#eDesc').value.trim();
+      const rawStock = $('#eStockCount').value.trim();
+      p.stock = rawStock === '' ? null : normalizeStock(rawStock);
+      p.soldOut = ($('#eStock').value==='sold') || (p.stock === 0);
+      if(newImageData) p.image=newImageData;
+      await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
+      toast('Outfit saved');
+      renderAll();
+      renderAdminTab('inventory');
+    }catch(err){
+      toast(err.message || 'Save failed');
+    }
   };
   $('#eColors').oninput=e=>{ $('#eColorsPreview').innerHTML=renderColorChips(parseColors(e.target.value)); };
   $('#eCamBtn').onclick=()=>toggleAdminCamera('#eCamVideo','#eCamBtn');
@@ -1503,6 +1546,15 @@ function adminSiteDesignHTML(){
   </div>
 
   <div class="admin-card">
+    <h3>Google Reviews</h3>
+    <p class="sub">Choose what shows on the website: your live Google reviews (Elfsight widget) or your own reviews added below.</p>
+    <div class="admin-field"><label>Review display on website</label><select id="sdRevMode"><option value="google" ${settings.reviewMode==='manual'?'':'selected'}>Google reviews widget (Elfsight)</option><option value="manual" ${settings.reviewMode==='manual'?'selected':''}>My own reviews (added below)</option></select></div>
+    <div class="admin-field"><label><input type="checkbox" id="sdGShow" ${settings.showGoogleReviews===false?'':'checked'}> Show Google Reviews section on website</label></div>
+    <div class="admin-field"><label>Google Place ID</label><input id="sdGPlace" value="${escapeHtml(settings.googlePlaceId||'ChIJL-QZ-1cJpjsRpjoaWXNoxIY')}" placeholder="ChIJ..."></div>
+    <button class="btn btn-sm" id="sdGSave">Save Google Settings</button>
+  </div>
+
+  <div class="admin-card">
     <h3>Customer Reviews</h3>
     <div id="sdReviews">${(settings.testimonials||DEFAULT_TESTIMONIALS).map((t,i)=>`
       <div class="admin-inventory-item" style="align-items:flex-start">
@@ -1522,7 +1574,7 @@ function adminSiteDesignHTML(){
 function adminPhotosHTML(){
   const cats=settings.categoryTiles||DEFAULT_CATEGORY_TILES;
   const fabs=settings.fabricTiles||DEFAULT_FABRIC_TILES;
-  return `<h2>All Website Photos</h2><p class="sub">Master Admin only · auto-compressed uploads</p>
+  return `<h2>All Website Photos</h2><p class="sub">Signed-in admin · auto-compressed uploads</p>
   <div class="admin-card"><h3>Official Gold Lotus Logo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="logoInput"><p>Upload Logo Image</p><img class="preview" id="logoPrev" src="${escapeHtml(settings.logoImage||IMG.logo)}" style="display:block;max-height:90px;border-radius:9999px!important"></div></div>
   <div class="admin-card"><h3>Hero Banner</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="heroInput"><p>Upload Hero Banner</p><img class="preview" id="heroPrev" src="${escapeHtml(settings.heroImage||IMG.hero)}" style="display:block"></div><div class="admin-field"><label>Hero Headline</label><input id="heroHeadlineInput" value="${escapeHtml(settings.heroHeadline||'')}"></div><button class="btn btn-outline btn-sm" id="resetHeroBtn">Reset Hero</button></div>
   <div class="admin-card"><h3>Category Tile Photos</h3>${cats.map((t,i)=>`
@@ -1534,28 +1586,6 @@ function adminPhotosHTML(){
   <div class="admin-card"><h3>Our Retail Store Photo</h3><div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="storeInput"><p>Upload Storefront Photo</p><img class="preview" id="storePrev" src="${escapeHtml(settings.storeImage||IMG.store)}" style="display:block;max-height:70px"></div></div>`;
 }
 
-/* ---------- STAFF & SECURITY ---------- */
-function adminSecurityHTML(){
-  return `<h2>Staff & Security</h2><p class="sub">Master Admin only · manage staff accounts</p>
-  <div class="admin-card"><h3>Master Admin Password</h3><div class="admin-field"><label>New Master Password</label><input type="password" id="newMasterPass" placeholder="Enter new password"></div><button class="btn btn-sm" id="saveMasterBtn">Update Master Password</button></div>
-  <div class="admin-card"><h3>Staff Accounts</h3><div id="staffList">${(auth.staff||[]).map((s,i)=>`
-    <div class="admin-inventory-item">
-      <div class="info"><h4>${escapeHtml(s.name)}</h4><p>PIN: ${escapeHtml(s.pin)} · Role: ${s.role==='superadmin'?'Super Admin':'Store Staff'} ${s.disabled?'· Disabled':''}</p></div>
-      <div class="actions">
-        <button data-toggle-staff="${i}">${s.disabled?'Enable':'Disable'}</button>
-        <button data-edit-staff="${i}">Edit</button>
-        <button data-remove-staff="${i}">Delete</button>
-      </div>
-    </div>`).join('')}</div>
-    <div class="admin-row" style="margin-top:16px">
-      <div class="admin-field"><label>Staff Name</label><input id="staffName" placeholder="e.g. Anu"></div>
-      <div class="admin-field"><label>4-Digit PIN</label><input id="staffPin" placeholder="e.g. 1234" maxlength="4"></div>
-    </div>
-    <div class="admin-field"><label>Role</label><select id="staffRole"><option value="staff">Store Staff (Inventory + Add/Edit)</option><option value="superadmin">Super Admin (Full Access)</option></select></div>
-    <button class="btn btn-sm" id="addStaffBtn">Add Staff Account</button>
-  </div>`;
-}
-
 /* ---------- ADMIN EVENT BINDINGS ---------- */
 function bindAdminEvents(tab){
   if(tab==='add'){
@@ -1563,13 +1593,17 @@ function bindAdminEvents(tab){
     $('#mainPhotoInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; mainData=await compressImage(f); $('#mainPreview').src=mainData; $('#mainPreview').style.display='block'; };
     $('#secondPhotoInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; secondData=await compressImage(f); $('#secondPreview').src=secondData; $('#secondPreview').style.display='block'; };
     $('#publishBtn').onclick=async()=>{
-      if(!mainData){ toast('Please upload a main photo'); return; }
-      const name=$('#fName').value.trim(); if(!name){ toast('Enter a name'); return; }
-      const id=$('#fCode').value.trim()||uid();
-      const p={ id, name:name.toUpperCase(), malayalamName:$('#fMalName').value.trim(), description:$('#fDesc').value.trim(), category:$('#fCategory').value, fabric:$('#fFabric').value.trim()||'—', price:Number($('#fPrice').value)||0, oldPrice:Number($('#fOldPrice').value)||0, sizes:$('#fSizes').value.split(',').map(s=>s.trim()).filter(Boolean), colors:parseColors($('#fColors').value), stock:($('#fStock').value.trim()===''?null:normalizeStock($('#fStock').value)), image:mainData, image2:secondData||mainData, soldOut:false };
-      products.push(p);
-      await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x])));
-      toast('Published!'); renderAll(); renderAdminTab('inventory');
+      try{
+        if(!mainData){ toast('Please upload a main photo'); return; }
+        const name=$('#fName').value.trim(); if(!name){ toast('Enter a name'); return; }
+        const id=$('#fCode').value.trim()||uid();
+        const p={ id, name:name.toUpperCase(), malayalamName:$('#fMalName').value.trim(), description:$('#fDesc').value.trim(), category:$('#fCategory').value, fabric:$('#fFabric').value.trim()||'—', price:Number($('#fPrice').value)||0, oldPrice:Number($('#fOldPrice').value)||0, sizes:$('#fSizes').value.split(',').map(s=>s.trim()).filter(Boolean), colors:parseColors($('#fColors').value), stock:($('#fStock').value.trim()===''?null:normalizeStock($('#fStock').value)), image:mainData, image2:secondData||mainData, soldOut:false };
+        products.push(p);
+        await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x])));
+        toast('Published!'); renderAll(); renderAdminTab('inventory');
+      }catch(err){
+        toast(err.message || 'Publish failed');
+      }
     };
     $('#fColors').oninput=e=>{ $('#fColorsPreview').innerHTML=renderColorChips(parseColors(e.target.value)); };
     $('#fCamBtn').onclick=()=>toggleAdminCamera('#fCamVideo','#fCamBtn');
@@ -1577,24 +1611,37 @@ function bindAdminEvents(tab){
 
   if(tab==='inventory'){
     $$('[data-edit]').forEach(b=>b.onclick=()=>renderEditPage(b.dataset.edit));
-    $$('[data-delete]').forEach(b=>b.onclick=async()=>{ products=products.filter(p=>p.id!==b.dataset.delete); await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); toast('Deleted'); renderAll(); renderAdminTab('inventory'); });
-    $$('[data-toggle-sold]').forEach(b=>b.onclick=async()=>{ const p=products.find(x=>x.id===b.dataset.toggleSold); if(!p) return; p.soldOut=!p.soldOut; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); renderAll(); renderAdminTab('inventory'); toast(p.soldOut?'Marked as sold out':'Marked as in stock'); });
+    $$('[data-delete]').forEach(b=>b.onclick=async()=>{
+      try{
+        products=products.filter(p=>p.id!==b.dataset.delete);
+        await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x])));
+        toast('Deleted'); renderAll(); renderAdminTab('inventory');
+      }catch(err){ toast(err.message || 'Delete failed'); }
+    });
+    $$('[data-toggle-sold]').forEach(b=>b.onclick=async()=>{
+      try{
+        const p=products.find(x=>x.id===b.dataset.toggleSold); if(!p) return;
+        p.soldOut=!p.soldOut;
+        await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x])));
+        renderAll(); renderAdminTab('inventory'); toast(p.soldOut?'Marked as sold out':'Marked as in stock');
+      }catch(err){ toast(err.message || 'Update failed'); }
+    });
   }
 
   if(tab==='announcement'){
-    $('#saveAnnBtn').onclick=async()=>{ const v=$('#annText').value.trim(); settings.announcement=v||DEFAULT_ANNOUNCEMENT; await fbPut('site_settings',settings); $('#announcement').textContent=settings.announcement; toast('Announcement saved'); };
+    $('#saveAnnBtn').onclick=async()=>{
+      try{
+        const v=$('#annText').value.trim(); settings.announcement=v||DEFAULT_ANNOUNCEMENT;
+        await fbPut('site_settings',settings); $('#announcement').textContent=settings.announcement; toast('Announcement saved');
+      }catch(err){ toast(err.message || 'Save failed'); }
+    };
   }
 
   if(tab==='siteDesign'){
     let newHero=null;
     $('#sdHeroInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; newHero=await compressImage(f,1200); $('#sdHeroPrev').src=newHero; $('#sdHeroPrev').style.display='block'; };
     $('#sdSaveHero').onclick=async()=>{
-      const prev = {
-        heroImage: settings.heroImage,
-        heroHeadline: settings.heroHeadline,
-        heroSubtitle: settings.heroSubtitle,
-        heroBtnText: settings.heroBtnText
-      };
+      const prev = { heroImage: settings.heroImage, heroHeadline: settings.heroHeadline, heroSubtitle: settings.heroSubtitle, heroBtnText: settings.heroBtnText };
       try{
         if(newHero) settings.heroImage=newHero;
         settings.heroHeadline=$('#sdHeroHeadline').value.trim()||DEFAULT_SETTINGS.heroHeadline;
@@ -1606,29 +1653,43 @@ function bindAdminEvents(tab){
         toast('Hero saved');
       }catch(err){
         Object.assign(settings, prev);
-        console.error(err);
-        toast('Save failed — check Firebase Rules/Console');
+        toast(err.message || 'Save failed');
       }
     };
-    $('#sdSaveAnim').onclick=async()=>{ settings.animation=$('#sdAnim').value; settings.animationSpeed=$('#sdSpeed').value; await fbPut('site_settings',settings); applyTheme(); toast('Animation saved'); };
-    $('#sdSaveTheme').onclick=async()=>{ settings.themeAccent=$('#sdAccent').value; settings.footerBg=$('#sdFooterBg').value; settings.themeFontHeading=$('#sdFontHeading').value; settings.themeFontBody=$('#sdFontBody').value; await fbPut('site_settings',settings); applyTheme(); toast('Theme saved'); };
+    $('#sdSaveAnim').onclick=async()=>{ try{ settings.animation=$('#sdAnim').value; settings.animationSpeed=$('#sdSpeed').value; await fbPut('site_settings',settings); applyTheme(); toast('Animation saved'); }catch(err){ toast(err.message||'Save failed'); } };
+    $('#sdSaveTheme').onclick=async()=>{ try{ settings.themeAccent=$('#sdAccent').value; settings.footerBg=$('#sdFooterBg').value; settings.themeFontHeading=$('#sdFontHeading').value; settings.themeFontBody=$('#sdFontBody').value; await fbPut('site_settings',settings); applyTheme(); toast('Theme saved'); }catch(err){ toast(err.message||'Save failed'); } };
     $('#sdSaveSections').onclick=async()=>{
-      settings.customBannerHeading=$('#sdStitchHeading').value.trim();
-      settings.customBannerSub=$('#sdStitchSub').value.trim();
-      settings.rinuBio=$('#sdRinuBio').value.trim();
-      settings.rinuInstagram1=$('#sdRinuIg1').value.trim();
-      settings.rinuInstagram2=$('#sdRinuIg2').value.trim();
-      settings.storeAddress=$('#sdStoreAddr').value.trim().replace(/\n/g,'<br>');
-      settings.storeHours=$('#sdStoreHours').value.trim();
-      settings.storePhone=$('#sdStorePhone').value.trim();
-      await fbPut('site_settings',settings); renderAll(); toast('Sections saved');
+      try{
+        settings.customBannerHeading=$('#sdStitchHeading').value.trim();
+        settings.customBannerSub=$('#sdStitchSub').value.trim();
+        settings.rinuBio=$('#sdRinuBio').value.trim();
+        settings.rinuInstagram1=$('#sdRinuIg1').value.trim();
+        settings.rinuInstagram2=$('#sdRinuIg2').value.trim();
+        settings.storeAddress=$('#sdStoreAddr').value.trim().replace(/\n/g,'<br>');
+        settings.storeHours=$('#sdStoreHours').value.trim();
+        settings.storePhone=$('#sdStorePhone').value.trim();
+        await fbPut('site_settings',settings); renderAll(); toast('Sections saved');
+      }catch(err){ toast(err.message||'Save failed'); }
     };
-    $$('[data-del-review]').forEach(b=>b.onclick=async()=>{ const i=Number(b.dataset.delReview); settings.testimonials.splice(i,1); await fbPut('site_settings',settings); renderAll(); renderAdminTab('siteDesign'); toast('Review deleted'); });
+    $('#sdGSave').onclick=async()=>{
+      try{
+        settings.showGoogleReviews=$('#sdGShow').checked;
+        settings.reviewMode=$('#sdRevMode').value;
+        settings.googlePlaceId=$('#sdGPlace').value.trim();
+        _gCache=null;
+        await fbPut('site_settings',settings); renderGoogleReviews(); toast('Google settings saved');
+      }catch(err){ toast(err.message||'Save failed'); }
+    };
+    $('#sdRevMode').onchange=async e=>{ try{ settings.reviewMode=e.target.value; await fbPut('site_settings',settings); renderGoogleReviews(); toast('Review display updated'); }catch(err){ toast(err.message||'Save failed'); } };
+    $('#sdGShow').onchange=async e=>{ try{ settings.showGoogleReviews=e.target.checked; await fbPut('site_settings',settings); renderGoogleReviews(); }catch(err){ toast(err.message||'Save failed'); } };
+    $$('[data-del-review]').forEach(b=>b.onclick=async()=>{ try{ const i=Number(b.dataset.delReview); settings.testimonials.splice(i,1); await fbPut('site_settings',settings); renderAll(); renderAdminTab('siteDesign'); toast('Review deleted'); }catch(err){ toast(err.message||'Delete failed'); } });
     $('#sdAddReview').onclick=async()=>{
-      const author=$('#sdRevAuthor').value.trim(), text=$('#sdRevText').value.trim(), stars=Number($('#sdRevStars').value)||5;
-      if(!author||!text){ toast('Enter author and review'); return; }
-      settings.testimonials.push({stars:Math.min(5,Math.max(1,stars)),text,author});
-      await fbPut('site_settings',settings); renderAll(); renderAdminTab('siteDesign'); toast('Review added');
+      try{
+        const author=$('#sdRevAuthor').value.trim(), text=$('#sdRevText').value.trim(), stars=Number($('#sdRevStars').value)||5;
+        if(!author||!text){ toast('Enter author and review'); return; }
+        settings.testimonials.push({stars:Math.min(5,Math.max(1,stars)),text,author});
+        await fbPut('site_settings',settings); renderAll(); renderAdminTab('siteDesign'); toast('Review added');
+      }catch(err){ toast(err.message||'Add failed'); }
     };
   }
 
@@ -1638,7 +1699,7 @@ function bindAdminEvents(tab){
       inp.onchange=async e=>{
         const f=e.target.files[0]; if(!f) return;
         if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
-        try{ const data=await compressImage(f,maxW||800); settings[key]=data; const prev=$(previewSel); if(prev){ prev.src=data; prev.style.display='block'; } await fbPut('site_settings',settings); renderAll(); toast('Photo updated'); }catch(err){ toast('Upload failed'); }
+        try{ const data=await compressImage(f,maxW||800); settings[key]=data; const prev=$(previewSel); if(prev){ prev.src=data; prev.style.display='block'; } await fbPut('site_settings',settings); renderAll(); toast('Photo updated'); }catch(err){ toast(err.message||'Upload failed'); }
       };
     };
     bindUpload('#logoInput','#logoPrev','logoImage',400);
@@ -1648,68 +1709,31 @@ function bindAdminEvents(tab){
     bindUpload('#storeInput','#storePrev','storeImage',900);
 
     const headline=$('#heroHeadlineInput');
-    if(headline){ headline.onchange=async()=>{ settings.heroHeadline=headline.value.trim()||DEFAULT_SETTINGS.heroHeadline; await fbPut('site_settings',settings); renderAll(); toast('Headline saved'); }; }
+    if(headline){ headline.onchange=async()=>{ try{ settings.heroHeadline=headline.value.trim()||DEFAULT_SETTINGS.heroHeadline; await fbPut('site_settings',settings); renderAll(); toast('Headline saved'); }catch(err){ toast(err.message||'Save failed'); } }; }
     const resetHero=$('#resetHeroBtn');
-    if(resetHero){ resetHero.onclick=async()=>{ settings.heroImage=IMG.hero; settings.heroHeadline=DEFAULT_SETTINGS.heroHeadline; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Hero reset'); }; }
+    if(resetHero){ resetHero.onclick=async()=>{ try{ settings.heroImage=IMG.hero; settings.heroHeadline=DEFAULT_SETTINGS.heroHeadline; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Hero reset'); }catch(err){ toast(err.message||'Reset failed'); } }; }
 
     $$('[data-cat-upload]').forEach(inp=>{
       inp.onchange=async e=>{
         const f=e.target.files[0]; if(!f) return;
         if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
-        try{ const i=Number(inp.dataset.catUpload); const data=await compressImage(f,800); settings.categoryTiles[i].img=data; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Category photo updated'); }catch(err){ toast('Upload failed'); }
+        try{ const i=Number(inp.dataset.catUpload); const data=await compressImage(f,800); settings.categoryTiles[i].img=data; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Category photo updated'); }catch(err){ toast(err.message||'Upload failed'); }
       };
     });
     $$('[data-fab-upload]').forEach(inp=>{
       inp.onchange=async e=>{
         const f=e.target.files[0]; if(!f) return;
         if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; }
-        try{ const i=Number(inp.dataset.fabUpload); const data=await compressImage(f,800); settings.fabricTiles[i].img=data; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Fabric photo updated'); }catch(err){ toast('Upload failed'); }
+        try{ const i=Number(inp.dataset.fabUpload); const data=await compressImage(f,800); settings.fabricTiles[i].img=data; await fbPut('site_settings',settings); renderAll(); renderAdminTab('photos'); toast('Fabric photo updated'); }catch(err){ toast(err.message||'Upload failed'); }
       };
     });
   }
-
-  if(tab==='security'){
-    $('#saveMasterBtn').onclick=async()=>{ const v=$('#newMasterPass').value.trim(); if(v.length<4){ toast('Password must be at least 4 characters'); return; } auth.masterPassword=v; await fbPut('auth_settings',auth); $('#newMasterPass').value=''; toast('Master password updated'); };
-
-    $('#addStaffBtn').onclick=async()=>{
-      const name=$('#staffName').value.trim(), pin=$('#staffPin').value.trim();
-      if(!name||!/^\d{4}$/.test(pin)){ toast('Enter a name and a 4-digit PIN'); return; }
-      if((auth.staff||[]).some(s=>String(s.pin)===pin)){ toast('That PIN is already in use'); return; }
-      auth.staff.push({name,pin,role:$('#staffRole').value,disabled:false});
-      await fbPut('auth_settings',auth); toast('Staff account added'); renderAdminTab('security');
-    };
-
-    $$('[data-remove-staff]').forEach(b=>b.onclick=async()=>{ const i=Number(b.dataset.removeStaff); if(!auth.staff||!auth.staff[i]) return; auth.staff.splice(i,1); await fbPut('auth_settings',auth); toast('Staff removed'); renderAdminTab('security'); });
-
-    $$('[data-toggle-staff]').forEach(b=>b.onclick=async()=>{ const i=Number(b.dataset.toggleStaff); const s=auth.staff[i]; if(!s) return; s.disabled=!s.disabled; await fbPut('auth_settings',auth); toast(s.disabled?'Staff disabled':'Staff enabled'); renderAdminTab('security'); });
-
-    $$('[data-edit-staff]').forEach(b=>b.onclick=()=>{
-      const i=Number(b.dataset.editStaff); const s=auth.staff[i]; if(!s) return;
-      const name=prompt('Staff name:',s.name); if(name===null) return;
-      const pin=prompt('4-digit PIN:',s.pin); if(pin===null) return;
-      if(!/^\d{4}$/.test(pin.trim())){ toast('PIN must be 4 digits'); return; }
-      if((auth.staff||[]).some((x,idx)=>idx!==i && String(x.pin)===pin.trim())){ toast('PIN already in use'); return; }
-      s.name=name.trim()||s.name; s.pin=pin.trim();
-      fbPut('auth_settings',auth); toast('Staff updated'); renderAdminTab('security');
-    });
-  }
-}
-
-/* ---------- PHOTO CHANGE MODAL (legacy) ---------- */
-function openPhotoModal(id){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  const m=$('#policyModal');
-  $('#policyTitle').textContent='Change Photo — '+p.name;
-  $('#policyBody').innerHTML=`<div class="admin-upload-box"><input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="quickPhotoInput"><p>Tap to upload a new JPG / PNG / WEBP photo</p></div><div class="admin-field"><label>Or paste an image URL</label><input id="quickPhotoUrl" placeholder="https://..."></div><button class="btn" id="quickPhotoSave">Save Photo</button>`;
-  m.classList.add('open'); document.body.style.overflow='hidden';
-  $('#quickPhotoInput').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; if(!/^image\/(jpeg|jpg|png|webp)$/i.test(f.type)){ toast('Please choose a JPG, PNG or WEBP image'); return; } try{ const data=await compressImage(f,800); p.image=data; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); closePolicyModal(); renderAll(); renderAdminTab('inventory'); toast('Photo updated'); }catch(err){ toast('Upload failed'); } };
-  $('#quickPhotoSave').onclick=async()=>{ const u=$('#quickPhotoUrl').value.trim(); if(!isValidImageUrl(u)){ toast('Enter a valid http(s) image URL'); return; } p.image=u; await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x]))); closePolicyModal(); renderAll(); renderAdminTab('inventory'); toast('Photo updated'); };
 }
 
 /* ---------- POLICY MODALS ---------- */
 const POLICIES={
   shipping:{ title:'Shipping & Returns', body:`<p><strong>Dispatch.</strong> Ready-to-dispatch pieces leave our Sultan Bathery store within 1–2 working days. Custom-stitched, bridal and made-to-order pieces have timelines confirmed personally on WhatsApp.</p><p><strong>Delivery.</strong> Kerala: 2–4 working days. Rest of India: 4–7 working days. UAE & GCC: 7–12 working days. Tracking details are shared on WhatsApp once dispatched.</p><p><strong>Exchange & Returns.</strong> Unused, unwashed pieces with original tags may be returned or exchanged within 3 days of delivery. Custom-stitched, altered and bridal pieces are non-returnable. Return shipping is borne by the customer unless the piece arrived damaged or incorrect.</p><p><strong>Damaged or wrong items.</strong> Please share an unboxing photo or video on WhatsApp within 24 hours of delivery and we will arrange a replacement or refund.</p>` },
-  privacy:{ title:'Privacy Policy', body:`<p><strong>What we collect.</strong> Only the name, phone number and delivery address you enter at checkout — used solely to fulfil and deliver your order.</p><p><strong>How orders are placed.</strong> Checkout opens WhatsApp with your bag details pre-filled. Payment and confirmation are handled directly between you and Lanika Designs.</p><p><strong>What we never do.</strong> We do not collect card or banking details, we do not sell or rent your information, and we do not run advertising trackers on this site.</p><p><strong>Local storage.</strong> Your shopping bag is saved in your own browser so it survives a refresh. You can clear it any time by emptying the bag or clearing browser data.</p><p><strong>Store photos.</strong> Images uploaded through the owner dashboard are stored in our secure Firebase database and used only to display products on this website.</p><p><strong>Your rights.</strong> Write to us on WhatsApp at +91 95677 25500 to request a copy or deletion of any information we hold about you.</p>` },
+  privacy:{ title:'Privacy Policy', body:`<p><strong>What we collect.</strong> Only the name, phone number and delivery address you enter at checkout — used solely to fulfil and deliver your order.</p><p><strong>How orders are placed.</strong> Checkout opens WhatsApp with your bag details pre-filled. Payment and confirmation are handled directly between you and Lanika Designs.</p><p><strong>What we never do.</strong> We do not collect card or banking details, we do not sell or rent your information, and we do not run advertising trackers on this site.</p><p><strong>Local storage.</strong> Your shopping bag is saved in your own browser so it survives a refresh. You can clear it any time by emptying the bag or clearing browser data.</p><p><strong>Store photos.</strong> Images uploaded through the owner dashboard are stored in our Firebase database and used only to display products on this website.</p><p><strong>Your rights.</strong> Write to us on WhatsApp at +91 95677 25500 to request a copy or deletion of any information we hold about you.</p>` },
   terms:{ title:'Terms of Service', body:`<p><strong>Pricing.</strong> All prices are listed in Indian Rupees (INR) and may change without notice. The price shown at the time of order confirmation on WhatsApp is the price that applies.</p><p><strong>Product appearance.</strong> Handpicked fabrics and hand-embroidered pieces vary slightly in tone and finish. Minor colour variation between screen and fabric is normal and not a defect.</p><p><strong>Orders.</strong> An order is confirmed only once acknowledged by Lanika Designs on WhatsApp. Items in your bag are not reserved until confirmed.</p><p><strong>Custom stitching.</strong> Bespoke, bridal and Eid pieces require a confirmed slot and advance. Measurements approved by you are final — we cannot accept returns on made-to-measure garments.</p><p><strong>Availability.</strong> Stock is limited and handpicked. If a piece sells out after you enquire, we will offer an alternative or a full refund of any advance paid.</p><p><strong>Governing law.</strong> These terms are governed by the laws of India, with jurisdiction in Wayanad, Kerala.</p>` }
 };
 function openPolicy(key){ const p=POLICIES[key]; if(!p) return; $('#policyTitle').textContent=p.title; $('#policyBody').innerHTML=p.body; $('#policyModal').classList.add('open'); document.body.style.overflow='hidden'; }
@@ -1729,8 +1753,18 @@ function bindGlobalEvents(){
   $('#footerAdminBtn').onclick=openAdmin;
   $('#adminLoginBtn').onclick=adminLogin;
   $('#adminPasswordInput').onkeydown=e=>{ if(e.key==='Enter') adminLogin(); };
-  $('#adminLogoutBtn').onclick=()=>{ stopAdminCamera(); $('#adminOverlay').classList.remove('open'); $('#adminShell').style.display='none'; $('#adminLogin').style.display='flex'; $('#adminPasswordInput').value=''; isAdmin=false; isSuperAdmin=false; $('#tabPhotosBtn').classList.add('locked'); $('#tabSecurityBtn').classList.add('locked'); toast('Signed out'); };
-  $$('.admin-tab-btn[data-tab]').forEach(b=>{ b.onclick=()=>{ if(b.classList.contains('locked')) return; renderAdminTab(b.dataset.tab); }; });
+  $('#adminLogoutBtn').onclick=async()=>{
+    stopAdminCamera();
+    try{ await authClient.signOut(); }catch(e){}
+    $('#adminOverlay').classList.remove('open');
+    $('#adminShell').style.display='none';
+    $('#adminLogin').style.display='flex';
+    $('#adminEmailInput').value='';
+    $('#adminPasswordInput').value='';
+    authUser=null; isAdmin=false; isSuperAdmin=false;
+    toast('Signed out');
+  };
+  $$('.admin-tab-btn[data-tab]').forEach(b=>{ b.onclick=()=>renderAdminTab(b.dataset.tab); });
   $('#qvClose').onclick=closeQuickView;
   $('#quickViewModal').onclick=e=>{ if(e.target===$('#quickViewModal')) closeQuickView(); };
   $('#qvAddBtn').onclick=()=>{ if(!qvProduct) return; const sizes=(qvProduct.sizes&&qvProduct.sizes.length)?qvProduct.sizes:['Free Size']; if(sizes.length>1&&!qvSize){ toast('Please select a size'); return; } addToCart(qvProduct,qvSize,qvColor); toast('Added to bag'); closeQuickView(); openBag(); };
