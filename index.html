@@ -9,7 +9,7 @@
 <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/B61q3ws1/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    DESIGN TOKENS — inspired by ihadesigns.in (Impulse theme)
@@ -84,7 +84,12 @@ img{display:block;max-width:100%}
 .header-nav a:hover{opacity:.5}
 .lang-switch{display:inline-flex;border:1px solid var(--line);font-size:10px;letter-spacing:.12em;text-transform:uppercase;overflow:hidden}
 .lang-switch button{background:#fff;border:none;padding:5px 10px;cursor:pointer;font-family:var(--sans);font-size:10px;font-weight:500;color:var(--muted);transition:all .2s}
-.lang-switch button.active{background:var(--black);color:#fff}
+
+html[lang="ml"] body{font-family:'Noto Sans Malayalam',var(--sans);letter-spacing:0;font-weight:400}
+html[lang="ml"] .serif,html[lang="ml"] h1,html[lang="ml"] h2,html[lang="ml"] h3,html[lang="ml"] .logo{font-family:'Noto Sans Malayalam',var(--serif);letter-spacing:0;font-weight:500}
+html[lang="ml"] .section-sub,html[lang="ml"] .filter-btn,html[lang="ml"] .product-tag{letter-spacing:0;font-weight:500}
+.lang-switch button.active{background:var(--accent);color:#fff}
+
 
 /* Search */
 #searchOverlay{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:200;display:none;flex-direction:column;align-items:center;padding:120px 24px 24px}
@@ -239,6 +244,18 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 .qv-meta{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px}
 .qv-sizes-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
 .qv-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+
+
+.stock-badge{display:inline-block;margin-top:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.stock-badge.low{color:#8B2635}
+.stock-badge.ok{color:#2f5d46}
+
+.color-swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.color-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#fff}
+.color-dot{width:13px;height:13px;border:1px solid rgba(0,0,0,.2);display:inline-block;flex-shrink:0}
+.cam-box{margin-top:12px;border:1px dashed var(--line);padding:12px;background:#fafafa}
+.cam-box video{width:100%;max-height:240px;object-fit:cover;display:none;margin-top:10px;background:#000}
+
 .qv-size-btn{padding:9px 16px;border:1px solid var(--line);background:#fff;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--black)}
 .qv-size-btn:hover{border-color:var(--black)}
 .qv-size-btn.selected{background:var(--black);color:#fff;border-color:var(--black)}
@@ -563,7 +580,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:64px 24px 32
 <div id="langPopup">
   <div class="lang-popup-card">
     <h2>Welcome to Lanika Designs</h2>
-    <p>Choose your preferred language / നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക</p>
+    <p>Which language would you like to view the site in?<br>ഏത് ഭാഷയിലാണ് വെബ്സൈറ്റ് കാണേണ്ടത്?</p>
     <div class="lang-popup-options">
       <button data-pick-lang="en">English</button>
       <button data-pick-lang="ml">മലയാളം</button>
@@ -702,6 +719,7 @@ let isAdmin = false;
 let isSuperAdmin = false;
 let qvProduct = null;
 let qvSize = null;
+let qvColor = '';
 let currentLang = localStorage.getItem('lanika_lang') || null;
 
 const CART_KEY = 'lanika_cart_v1';
@@ -712,6 +730,78 @@ const $$ = s => document.querySelectorAll(s);
 const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); };
 const fmt = n => 'Rs. ' + Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid = () => 'LNK-' + Math.floor(100 + Math.random()*900);
+
+
+function normalizeStock(val){
+  const n = Number(val);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
+function stockBadgeHtml(p){
+  if(p.soldOut) return '<div class="stock-badge low">0 pcs left · Sold Out</div>';
+  const stock = (p.stock === undefined || p.stock === null || p.stock === '') ? null : normalizeStock(p.stock);
+  if(stock === null) return '';
+  if(stock === 0) return '<div class="stock-badge low">0 pcs left</div>';
+  if(stock <= 3) return `<div class="stock-badge low">Only ${stock} pc${stock===1?'':'s'} left</div>`;
+  return `<div class="stock-badge ok">${stock} pcs left</div>`;
+}
+
+
+let activeCameraStream = null;
+function stopAdminCamera(){
+  if(activeCameraStream){
+    activeCameraStream.getTracks().forEach(tr=>tr.stop());
+    activeCameraStream = null;
+  }
+  ['#fCamVideo','#eCamVideo'].forEach(sel=>{
+    const v=$(sel);
+    if(v){ v.srcObject=null; v.style.display='none'; }
+  });
+  ['#fCamBtn','#eCamBtn'].forEach(sel=>{
+    const b=$(sel);
+    if(b) b.textContent = t('openCamera');
+  });
+}
+async function toggleAdminCamera(videoSel, btnSel){
+  const vid=$(videoSel), btn=$(btnSel);
+  if(!vid || !btn) return;
+  if(vid.srcObject || activeCameraStream){
+    stopAdminCamera();
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' } });
+    activeCameraStream = stream;
+    vid.srcObject = stream;
+    vid.style.display = 'block';
+    btn.textContent = t('closeCamera');
+  }catch(err){
+    toast(currentLang==='ml' ? 'ക്യാമറ തുറക്കാൻ കഴിഞ്ഞില്ല' : 'Camera access blocked or unavailable');
+  }
+}
+
+function parseColors(str){
+  return String(str||'').split(',').map(item=>{
+    const parts = item.split(':').map(s=>s.trim());
+    const name = parts[0] || '';
+    const hex = parts[1] || '';
+    if(!name) return null;
+    const validHex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) ? hex : (/^[a-z]+$/i.test(name) ? name.toLowerCase() : '#cccccc');
+    return { name, hex: validHex };
+  }).filter(Boolean);
+}
+function formatColorsInput(colors){
+  if(!Array.isArray(colors) || !colors.length) return '';
+  return colors.map(c=> typeof c === 'string' ? c : (c.hex ? `${c.name}:${c.hex}` : c.name)).join(', ');
+}
+function renderColorChips(colors){
+  if(!Array.isArray(colors) || !colors.length) return '';
+  return `<div class="color-swatches">${colors.map(c=>{
+    const name = typeof c === 'string' ? c : (c.name||'');
+    const hex = typeof c === 'string' ? c.toLowerCase() : (c.hex||name.toLowerCase());
+    return `<span class="color-chip"><span class="color-dot" style="background:${escapeHtml(hex)}"></span>${escapeHtml(name)}</span>`;
+  }).join('')}</div>`;
+}
+
 const escapeHtml = v => String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
 function isValidImageUrl(u, allowData){
@@ -772,7 +862,16 @@ const I18N = {
     selectSize:'Select Size', addToBag:'Add to Bag',
     shopNow:'Shop Now', quickView:'Quick View', readyDispatch:'Ready to Dispatch', soldOut:'Sold Out',
     yourBagEmpty:'Your bag is empty.', welcomeTitle:'Welcome to Lanika Designs',
-    welcomeText:'Choose your preferred language / നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക'
+    welcomeText:'Choose your preferred language / നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
+    announcementEn:'SIMPLY ELEGANT FOR EVERY WOMAN · KERALA, ALL-INDIA & UAE SHIPPING AVAILABLE',
+    searchPlaceholder:'Search by code, fabric or style...',
+    pcsLeft:'pcs left',
+    onlyLeft:'left',
+    outOfStockCount:'0 pcs left · Sold Out',
+    selectColor:'Select Color',
+    colorsLabel:'Colors',
+    openCamera:'Open Camera View (Check Fabric Colors)',
+    closeCamera:'Close Camera View'
   },
   ml: {
     home:'ഹോം', newArrivals:'പുതിയ വരവുകൾ', ethnic:'എത്നിക് & ഫെസ്റ്റീവ്', modest:'മോഡസ്റ്റ് വെയർ',
@@ -799,7 +898,16 @@ const I18N = {
     selectSize:'വലുപ്പം തിരഞ്ഞെടുക്കുക', addToBag:'ബാഗിലേക്ക് ചേർക്കുക',
     shopNow:'ഇപ്പോൾ ഷോപ്പ് ചെയ്യുക', quickView:'ദ്രുത കാഴ്ച', readyDispatch:'ഡിസ്പാച്ചിന് തയ്യാർ', soldOut:'വിറ്റുപോയി',
     yourBagEmpty:'നിങ്ങളുടെ ബാഗ് ശൂന്യമാണ്.', welcomeTitle:'ലാനിക ഡിസൈൻസിലേക്ക് സ്വാഗതം',
-    welcomeText:'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക'
+    welcomeText:'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
+    announcementMl:'ഓരോ സ്ത്രീക്കും ലളിതമായ സൗന്ദര്യം · കേരളം, ഇന്ത്യ & യുഎഇ ഷിപ്പിംഗ് ലഭ്യമാണ്',
+    searchPlaceholder:'കോഡ്, ഫാബ്രിക് അല്ലെങ്കിൽ ശൈലി തിരയുക...',
+    pcsLeft:'എണ്ണം ബാക്കിയുണ്ട്',
+    onlyLeft:'മാത്രം ബാക്കിയുണ്ട്',
+    outOfStockCount:'0 എണ്ണം ബാക്കി · വിറ്റുപോയി',
+    selectColor:'നിറം തിരഞ്ഞെടുക്കുക',
+    colorsLabel:'നിറങ്ങൾ',
+    openCamera:'ക്യാമറ വ്യൂ തുറക്കുക (നിറം പരിശോധിക്കാൻ)',
+    closeCamera:'ക്യാമറ അടയ്ക്കുക'
   }
 };
 function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
@@ -812,10 +920,36 @@ function applyLanguage(){
     const val = t(key);
     if(val) el.innerHTML = val;
   });
-  const hb = $('#heroBtn'); if(hb) hb.textContent = settings.heroBtnText || t('shopNow');
-  $$('#langSwitch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===currentLang));
+  const ann = $('#announcement');
+  if(ann){
+    if(currentLang === 'ml'){
+      ann.textContent = settings.announcementMl || t('announcementMl');
+    } else {
+      ann.textContent = settings.announcement || DEFAULT_ANNOUNCEMENT;
+    }
+  }
+  const si = $('#searchInput');
+  if(si) si.placeholder = t('searchPlaceholder');
+  const hh = $('#heroHeadline');
+  const hs = $('#heroSubtitle');
+  if(currentLang === 'ml'){
+    if(hh) hh.textContent = settings.heroHeadlineMl || 'നിങ്ങളുടെ ലളിതമായ സൗന്ദര്യം';
+    if(hs) hs.textContent = settings.heroSubtitleMl || 'ഓരോ സ്ത്രീക്കും ലളിതമായ എത്നിക്, മോഡസ്റ്റ് & വെസ്റ്റേൺ വെയറുകൾ';
+  } else {
+    if(hh) hh.textContent = settings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
+    if(hs) hs.textContent = settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
+  }
+  const hb = $('#heroBtn'); if(hb) hb.textContent = currentLang === 'ml' ? (settings.heroBtnTextMl || t('shopNow')) : (settings.heroBtnText || t('shopNow'));
+  $$('#langSwitch button').forEach(b=>{
+    const isActive = b.dataset.lang===currentLang;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
   $('#langPopup').classList.remove('open');
+  renderCategoryTiles();
+  renderFabricTiles();
   renderProducts();
+  renderBag();
 }
 
 /* ---------- LANGUAGE POPUP ---------- */
@@ -829,6 +963,7 @@ function bindLangPopup(){
       currentLang = b.dataset.pickLang;
       localStorage.setItem('lanika_lang', currentLang);
       applyLanguage();
+      toast(currentLang==='ml' ? 'ഭാഷ മലയാളത്തിലേക്ക് മാറ്റി' : 'Language set to English');
     };
   });
 }
@@ -883,8 +1018,11 @@ async function boot(){
 
   applyTheme();
   renderAll();
-  showLangPopupIfNeeded();
-  if(currentLang) applyLanguage();
+  if(currentLang){
+    applyLanguage();
+  } else {
+    showLangPopupIfNeeded();
+  }
 }
 
 /* ---------- THEME ---------- */
@@ -1006,7 +1144,7 @@ function renderProducts(){
       <div class="product-info">
         <h3>${escapeHtml(productDisplayName(p))}</h3>
         <div class="code">${escapeHtml(p.id)}</div>
-        <div class="product-price"><span class="sale">${fmt(p.price)}</span>${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span>`:''}</div>
+        <div class="product-price"><span class="sale">${fmt(p.price)}</span>${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span>`:''}</div>${stockBadgeHtml(p)}
       </div>
     </div>`).join('');
   $$('.product-card').forEach(card=>{
@@ -1021,7 +1159,7 @@ function openQuickView(p){
   $('#qvCode').textContent=p.id||'';
   $('#qvName').textContent=productDisplayName(p);
   $('#qvPrice').innerHTML=`<span class="sale">${fmt(p.price)}</span>${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span>`:''}`;
-  $('#qvMeta').textContent=[p.category,p.fabric].filter(Boolean).join(' · ');
+  $('#qvMeta').innerHTML=[p.category,p.fabric].filter(Boolean).join(' · ') + (stockBadgeHtml(p)?' · '+stockBadgeHtml(p).replace(/<\/?div[^>]*>/g,''):'');
   $('#qvImg1').src=p.image||''; $('#qvImg1').alt=productDisplayName(p);
   if(p.image2){ $('#qvImg2').src=p.image2; $('#qvImg2').alt=productDisplayName(p); $('#qvImg2').style.display=''; $('#qvMedia').classList.remove('single'); }
   else { $('#qvImg2').style.display='none'; $('#qvMedia').classList.add('single'); }
@@ -1029,6 +1167,28 @@ function openQuickView(p){
   $('#qvSizes').innerHTML = sizes.map(s=>`<button type="button" class="qv-size-btn" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
   $$('#qvSizes .qv-size-btn').forEach(b=>{ b.onclick=()=>{ qvSize=b.dataset.size; $$('#qvSizes .qv-size-btn').forEach(x=>x.classList.toggle('selected',x===b)); }; });
   if(sizes.length===1){ qvSize=sizes[0]; const only=$('#qvSizes .qv-size-btn'); if(only) only.classList.add('selected'); }
+  const colors = Array.isArray(p.colors) ? p.colors : [];
+  let colorWrap = $('#qvColorsWrap');
+  if(!colorWrap){
+    colorWrap = document.createElement('div');
+    colorWrap.id = 'qvColorsWrap';
+    colorWrap.style.marginBottom = '18px';
+    $('#qvSizes').after(colorWrap);
+  }
+  qvColor = '';
+  if(colors.length){
+    colorWrap.innerHTML = `<div class="qv-sizes-label">${t('selectColor')}</div><div class="color-swatches" id="qvColors">${colors.map(c=>{
+      const cname = typeof c === 'string' ? c : (c.name||'');
+      const chex = typeof c === 'string' ? c.toLowerCase() : (c.hex||'#cccccc');
+      return `<button type="button" class="qv-color-btn" data-color="${escapeHtml(cname)}"><span class="color-dot" style="background:${escapeHtml(chex)}"></span>${escapeHtml(cname)}</button>`;
+    }).join('')}</div>`;
+    $$('#qvColors .qv-color-btn').forEach(b=>{
+      b.onclick = ()=>{ qvColor=b.dataset.color; $$('#qvColors .qv-color-btn').forEach(x=>x.classList.toggle('selected',x===b)); };
+    });
+    if(colors.length===1){ qvColor = typeof colors[0]==='string'?colors[0]:colors[0].name; const first=$('#qvColors .qv-color-btn'); if(first) first.classList.add('selected'); }
+  } else {
+    colorWrap.innerHTML = '';
+  }
   const addBtn=$('#qvAddBtn');
   if(p.soldOut){ addBtn.textContent=t('soldOut'); addBtn.disabled=true; }
   else { addBtn.textContent=t('addToBag'); addBtn.disabled=false; }
@@ -1037,12 +1197,13 @@ function openQuickView(p){
 function closeQuickView(){ $('#quickViewModal').classList.remove('open'); if(!$('#bagDrawer').classList.contains('open')&&!$('#policyModal').classList.contains('open')) document.body.style.overflow=''; qvProduct=null; qvSize=null; }
 
 /* ---------- CART ---------- */
-function addToCart(p,size){
+function addToCart(p,size,color){
   if(p.soldOut){ toast(t('soldOut')); return; }
   const s=size||((p.sizes&&p.sizes.length===1)?p.sizes[0]:'');
-  const key=`${p.id}||${s}`;
+  const col=color||'';
+  const key=`${p.id}||${s}||${col}`;
   const ex=cart.find(c=>c.key===key);
-  if(ex) ex.qty++; else cart.push({key,id:p.id,name:productDisplayName(p),price:Number(p.price)||0,image:p.image,size:s,qty:1});
+  if(ex) ex.qty++; else cart.push({key,id:p.id,name:productDisplayName(p),price:Number(p.price)||0,image:p.image,size:s,color:col,qty:1});
   saveCart(); renderBag();
 }
 function changeQty(key,delta){ const item=cart.find(c=>c.key===key); if(!item) return; item.qty+=delta; if(item.qty<=0) cart=cart.filter(c=>c.key!==key); saveCart(); renderBag(); }
@@ -1057,7 +1218,7 @@ function renderBag(){
       <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" referrerpolicy="no-referrer" loading="lazy">
       <div class="bag-item-info">
         <h4>${escapeHtml(c.name)}</h4>
-        <p>${escapeHtml(c.id)}${c.size?` · Size ${escapeHtml(c.size)}`:''}</p>
+        <p>${escapeHtml(c.id)}${c.size?` · Size ${escapeHtml(c.size)}`:''}${c.color?` · ${escapeHtml(c.color)}`:''}</p>
         <div class="bag-qty"><button type="button" data-dec="${escapeHtml(c.key)}">−</button><span>${c.qty}</span><button type="button" data-inc="${escapeHtml(c.key)}">+</button></div>
         <p class="bag-line-price">${fmt(c.price*c.qty)}</p>
       </div>
@@ -1075,7 +1236,7 @@ function placeOrder(){
   if(!cart.length){ toast(t('yourBagEmpty')); return; }
   const name=$('#custName').value.trim(), phone=$('#custPhone').value.trim(), addr=$('#custAddress').value.trim();
   if(!name||!phone||!addr){ toast('Please fill name, phone & address'); return; }
-  const items=cart.map(c=>`• ${c.name} (${c.id})${c.size?` [${c.size}]`:''} × ${c.qty} — ${fmt(c.price*c.qty)}`).join('\n');
+  const items=cart.map(c=>`• ${c.name} (${c.id})${c.size?` [${c.size}]`:''}${c.color?` (${c.color})`:''} × ${c.qty} — ${fmt(c.price*c.qty)}`).join('\n');
   const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
   const msg=`Hello Lanika Designs! I'd like to place an order:\n\n${items}\n\nTotal: ${fmt(total)}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
   window.open(`https://wa.me/919567725500?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
@@ -1117,6 +1278,7 @@ function enterAdmin(){
 }
 
 function renderAdminTab(tab){
+  stopAdminCamera();
   $$('.admin-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   const m=$('#adminMain');
   if(tab==='add') m.innerHTML=adminAddHTML();
@@ -1148,10 +1310,20 @@ function adminAddHTML(){
       <div class="admin-field"><label>Fabric</label><input id="fFabric" placeholder="e.g. Velvet & Zari"></div>
       <div class="admin-field"><label>Sizes (comma separated)</label><input id="fSizes" placeholder="S, M, L, XL, XXL, Free Size"></div>
     </div>
+    <div class="admin-field">
+      <label>Available Colors (comma separated, e.g. Maroon:#8B2635, Emerald:#1F6E5C, Gold:#B5945B)</label>
+      <input id="fColors" placeholder="Maroon:#8B2635, Cream:#F2E2D2, Gold:#B5945B">
+      <div id="fColorsPreview"></div>
+      <div class="cam-box">
+        <button type="button" class="btn btn-outline btn-sm" id="fCamBtn">Open Camera View (Check Fabric Colors)</button>
+        <video id="fCamVideo" autoplay playsinline></video>
+      </div>
+    </div>
     <div class="admin-row">
       <div class="admin-field"><label>Sale Price (Rs.)</label><input type="number" id="fPrice" placeholder="2499"></div>
       <div class="admin-field"><label>Old Price (Rs.)</label><input type="number" id="fOldPrice" placeholder="3200"></div>
     </div>
+    <div class="admin-field"><label>Pieces Left (Stock Count)</label><input type="number" id="fStock" min="0" placeholder="e.g. 5"></div>
     <div class="admin-field"><label>Description (optional)</label><textarea id="fDesc" placeholder="Short product description"></textarea></div>
     <button class="btn" id="publishBtn">Publish to Store</button>
   </div>`;
@@ -1163,7 +1335,7 @@ function adminInventoryHTML(){
   <div class="admin-card">${products.map(p=>`
     <div class="admin-inventory-item">
       <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer" loading="lazy">
-      <div class="info"><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.id)} · ${fmt(p.price)} · ${escapeHtml(p.fabric||'')}</p></div>
+      <div class="info"><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.id)} · ${fmt(p.price)} · ${escapeHtml(p.fabric||'')}</p>${stockBadgeHtml(p)}${renderColorChips(p.colors)}</div>
       <div class="actions">
         <button data-edit="${escapeHtml(p.id)}">EDIT</button>
         <button data-toggle-sold="${escapeHtml(p.id)}">${p.soldOut?'Mark In Stock':'Mark Sold Out'}</button>
@@ -1191,10 +1363,20 @@ function renderEditPage(id){
       <div class="admin-field"><label>Fabric</label><input id="eFabric" value="${escapeHtml(p.fabric||'')}"></div>
       <div class="admin-field"><label>Sizes (comma separated)</label><input id="eSizes" value="${escapeHtml((p.sizes||[]).join(', '))}"></div>
     </div>
+    <div class="admin-field">
+      <label>Available Colors (comma separated, e.g. Maroon:#8B2635, Gold:#B5945B)</label>
+      <input id="eColors" value="${escapeHtml(formatColorsInput(p.colors))}">
+      <div id="eColorsPreview">${renderColorChips(p.colors)}</div>
+      <div class="cam-box">
+        <button type="button" class="btn btn-outline btn-sm" id="eCamBtn">Open Camera View (Check Fabric Colors)</button>
+        <video id="eCamVideo" autoplay playsinline></video>
+      </div>
+    </div>
     <div class="admin-row">
       <div class="admin-field"><label>Price (Rs.)</label><input type="number" id="ePrice" value="${Number(p.price)||0}"></div>
       <div class="admin-field"><label>Original Price (Rs.)</label><input type="number" id="eOldPrice" value="${Number(p.oldPrice)||0}"></div>
     </div>
+    <div class="admin-field"><label>Pieces Left (Stock Count)</label><input type="number" id="eStockCount" min="0" value="${(p.stock===undefined||p.stock===null||p.stock==='')?'':normalizeStock(p.stock)}" placeholder="e.g. 5"></div>
     <div class="admin-field"><label>Description</label><textarea id="eDesc">${escapeHtml(p.description||'')}</textarea></div>
     <div class="admin-row">
       <div class="admin-field"><label>Stock Status</label><select id="eStock"><option value="ready" ${!p.soldOut?'selected':''}>Ready to Dispatch</option><option value="sold" ${p.soldOut?'selected':''}>Sold Out</option></select></div>
@@ -1217,16 +1399,21 @@ function renderEditPage(id){
     p.category=$('#eCategory').value;
     p.fabric=$('#eFabric').value.trim()||'—';
     p.sizes=$('#eSizes').value.split(',').map(s=>s.trim()).filter(Boolean);
+    p.colors=parseColors($('#eColors').value);
     p.price=Number($('#ePrice').value)||0;
     p.oldPrice=Number($('#eOldPrice').value)||0;
     p.description=$('#eDesc').value.trim();
-    p.soldOut = $('#eStock').value==='sold';
+    const rawStock = $('#eStockCount').value.trim();
+    p.stock = rawStock === '' ? null : normalizeStock(rawStock);
+    p.soldOut = ($('#eStock').value==='sold') || (p.stock === 0);
     if(newImageData) p.image=newImageData;
     await fbPut('products', Object.fromEntries(products.map(x=>[x.id,x])));
     toast('Outfit saved');
     renderAll();
     renderAdminTab('inventory');
   };
+  $('#eColors').oninput=e=>{ $('#eColorsPreview').innerHTML=renderColorChips(parseColors(e.target.value)); };
+  $('#eCamBtn').onclick=()=>toggleAdminCamera('#eCamVideo','#eCamBtn');
   $('#eCancelBtn').onclick=()=>renderAdminTab('inventory');
 }
 
@@ -1372,11 +1559,13 @@ function bindAdminEvents(tab){
       if(!mainData){ toast('Please upload a main photo'); return; }
       const name=$('#fName').value.trim(); if(!name){ toast('Enter a name'); return; }
       const id=$('#fCode').value.trim()||uid();
-      const p={ id, name:name.toUpperCase(), malayalamName:$('#fMalName').value.trim(), description:$('#fDesc').value.trim(), category:$('#fCategory').value, fabric:$('#fFabric').value.trim()||'—', price:Number($('#fPrice').value)||0, oldPrice:Number($('#fOldPrice').value)||0, sizes:$('#fSizes').value.split(',').map(s=>s.trim()).filter(Boolean), image:mainData, image2:secondData||mainData, soldOut:false };
+      const p={ id, name:name.toUpperCase(), malayalamName:$('#fMalName').value.trim(), description:$('#fDesc').value.trim(), category:$('#fCategory').value, fabric:$('#fFabric').value.trim()||'—', price:Number($('#fPrice').value)||0, oldPrice:Number($('#fOldPrice').value)||0, sizes:$('#fSizes').value.split(',').map(s=>s.trim()).filter(Boolean), colors:parseColors($('#fColors').value), stock:($('#fStock').value.trim()===''?null:normalizeStock($('#fStock').value)), image:mainData, image2:secondData||mainData, soldOut:false };
       products.push(p);
       await fbPut('products',Object.fromEntries(products.map(x=>[x.id,x])));
       toast('Published!'); renderAll(); renderAdminTab('inventory');
     };
+    $('#fColors').oninput=e=>{ $('#fColorsPreview').innerHTML=renderColorChips(parseColors(e.target.value)); };
+    $('#fCamBtn').onclick=()=>toggleAdminCamera('#fCamVideo','#fCamBtn');
   }
 
   if(tab==='inventory'){
@@ -1533,11 +1722,11 @@ function bindGlobalEvents(){
   $('#footerAdminBtn').onclick=openAdmin;
   $('#adminLoginBtn').onclick=adminLogin;
   $('#adminPasswordInput').onkeydown=e=>{ if(e.key==='Enter') adminLogin(); };
-  $('#adminLogoutBtn').onclick=()=>{ $('#adminOverlay').classList.remove('open'); $('#adminShell').style.display='none'; $('#adminLogin').style.display='flex'; $('#adminPasswordInput').value=''; isAdmin=false; isSuperAdmin=false; $('#tabPhotosBtn').classList.add('locked'); $('#tabSecurityBtn').classList.add('locked'); toast('Signed out'); };
+  $('#adminLogoutBtn').onclick=()=>{ stopAdminCamera(); $('#adminOverlay').classList.remove('open'); $('#adminShell').style.display='none'; $('#adminLogin').style.display='flex'; $('#adminPasswordInput').value=''; isAdmin=false; isSuperAdmin=false; $('#tabPhotosBtn').classList.add('locked'); $('#tabSecurityBtn').classList.add('locked'); toast('Signed out'); };
   $$('.admin-tab-btn[data-tab]').forEach(b=>{ b.onclick=()=>{ if(b.classList.contains('locked')) return; renderAdminTab(b.dataset.tab); }; });
   $('#qvClose').onclick=closeQuickView;
   $('#quickViewModal').onclick=e=>{ if(e.target===$('#quickViewModal')) closeQuickView(); };
-  $('#qvAddBtn').onclick=()=>{ if(!qvProduct) return; const sizes=(qvProduct.sizes&&qvProduct.sizes.length)?qvProduct.sizes:['Free Size']; if(sizes.length>1&&!qvSize){ toast('Please select a size'); return; } addToCart(qvProduct,qvSize); toast('Added to bag'); closeQuickView(); openBag(); };
+  $('#qvAddBtn').onclick=()=>{ if(!qvProduct) return; const sizes=(qvProduct.sizes&&qvProduct.sizes.length)?qvProduct.sizes:['Free Size']; if(sizes.length>1&&!qvSize){ toast('Please select a size'); return; } addToCart(qvProduct,qvSize,qvColor); toast('Added to bag'); closeQuickView(); openBag(); };
   $$('[data-modal]').forEach(btn=>{ btn.onclick=()=>openPolicy(btn.dataset.modal); });
   $('#policyClose').onclick=closePolicyModal;
   $('#policyModal').onclick=e=>{ if(e.target===$('#policyModal')) closePolicyModal(); };
